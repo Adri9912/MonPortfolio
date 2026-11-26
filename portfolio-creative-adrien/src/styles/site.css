@@ -187,6 +187,10 @@ dialog::backdrop { background: #11120fe0; }
   background: radial-gradient(ellipse at 70% 77%, #24395d, #151f34 65%, #101727);
 }
 [data-theme="board"] .feature-visual::before { background: #86b3ff; }
+[data-theme="coral"] .feature-visual {
+  background: radial-gradient(ellipse at 70% 77%, #522a22, #281b1c 65%, #181317);
+}
+[data-theme="coral"] .feature-visual::before { background: #ff796c; }
 @media (prefers-reduced-motion: no-preference) {
   .page-contours::before, .feature-visual::before {
     animation: project-contours 8s ease-in-out infinite alternate;

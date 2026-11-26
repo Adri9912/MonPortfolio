@@ -36,13 +36,13 @@ export const projects = [
     url: 'https://adri9912.github.io/evolift/', source: 'https://github.com/Adri9912/evolift',
   },
   {
-    id: 'build-ton-pc', name: 'Build ton PC', type: 'Projet personnel · Prototype',
+    id: 'build-ton-pc', theme: 'coral', name: 'Build ton PC', type: 'Projet personnel · Prototype',
     description: 'Un configurateur pour préparer un PC selon son budget ou améliorer sa configuration actuelle.',
     image: 'build-ton-pc-apercu', mobileImage: './assets/build-ton-pc-mobile.webp',
     tech: ['Vue 3', 'JavaScript', 'Vite', 'CSS', 'localStorage'],
     role: 'Conception de l’interface et développement du configurateur, de la sélection des pièces à la sauvegarde des builds.',
     shipped: 'Catalogue de composants, budget estimé, pièces à conserver ou remplacer, contrôles partiels de compatibilité et builds enregistrés dans le navigateur. Les offres marchandes sont datées.',
-    url: 'http://127.0.0.1:5186/',
+    url: 'https://build-ton-pc.onrender.com/',
   },
   {
     id: 'job-board', theme: 'board', name: 'Job Board', type: 'Epitech · En binôme',
