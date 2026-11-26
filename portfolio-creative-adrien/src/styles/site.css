@@ -263,9 +263,11 @@ dialog::backdrop { background: #11120fe0; }
   position: sticky; top: var(--header-offset); z-index: 3;
   display: flex; align-items: center; gap: clamp(5px, 1vw, 12px);
   height: var(--project-index-height); margin-bottom: 24px;
+  overflow-x: auto;
   background: var(--page-bg); box-shadow: 0 1px var(--page-line);
 }
 .project-index a {
+  flex: none;
   display: inline-flex; align-items: center; min-height: 44px;
   padding: 6px clamp(8px, 1.4vw, 18px); border: 1px solid var(--page-line); border-radius: 7px;
   background: var(--panel); font-size: .84rem; font-weight: 600; white-space: nowrap;

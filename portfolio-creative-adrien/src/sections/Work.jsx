@@ -36,7 +36,7 @@ function FeaturedProject({ project }) {
             <a className="button button-accent project-cta" href={project.url || project.source} target="_blank" rel="noopener">
               {project.url ? 'Voir le projet' : 'Voir sur GitHub'} <ArrowUpRight aria-hidden="true" />
             </a>
-            {project.url && <a className="text-link" href={project.source} target="_blank" rel="noopener">Voir le code <ArrowUpRight aria-hidden="true" /></a>}
+            {project.url && project.source && <a className="text-link" href={project.source} target="_blank" rel="noopener">Voir le code <ArrowUpRight aria-hidden="true" /></a>}
           </div>
         </div>
         <dl className="feature-facts">
