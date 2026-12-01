@@ -4,7 +4,7 @@ export const profile = {
   location: 'Lyon, France',
   availability: 'Recherche une alternance à partir de janvier 2027',
   email: 'adri.calvay@gmail.com',
-  cv: './documents/CV_Adrien_Calvayrac.pdf',
+  cv: './documents/CV_Adrien_Gestion_Projet_Digital_Marketing.pdf',
   contactForm: 'https://formspree.io/f/maeewdjg',
   github: 'https://github.com/Adri9912',
   linkedin: 'https://www.linkedin.com/in/adrien-calvayrac-97168914a/',
