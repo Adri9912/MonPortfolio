@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import { ArrowDown, ArrowDownRight } from 'lucide-react';
 import { chapters, profile } from '../data/portfolio';
 
@@ -36,28 +37,65 @@ export function Hero() {
 }
 
 export function Story() {
+  const [activeChapter, setActiveChapter] = useState(0);
+  const trackRef = useRef(null);
+
+  function openChapter(event, index) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const track = trackRef.current;
+    if (track.scrollWidth <= track.clientWidth) return;
+
+    event.preventDefault();
+    const chapter = track.children[index];
+    const hash = `#${chapter.id}`;
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+
+    track.scrollTo({
+      left: chapter.offsetLeft - track.firstElementChild.offsetLeft,
+      behavior: event.detail === 0 ? 'instant' : 'smooth',
+    });
+  }
+
+  function updateActiveChapter({ currentTarget: track }) {
+    if (track.scrollWidth <= track.clientWidth) return;
+
+    const first = track.firstElementChild.offsetLeft;
+    const center = track.scrollLeft;
+    let closest = 0;
+    for (let index = 1; index < track.children.length; index += 1) {
+      if (Math.abs(track.children[index].offsetLeft - first - center) <
+          Math.abs(track.children[closest].offsetLeft - first - center)) {
+        closest = index;
+      }
+    }
+    setActiveChapter(closest);
+  }
+
   return (
-    <section className="story" id="parcours" aria-labelledby="parcours-title" data-story>
+    <section className="story" id="parcours" aria-labelledby="parcours-title">
       <div className="page-contours" aria-hidden="true" />
       <div className="wrap story-grid">
-        <div className="story-aside">
-          <div data-story-pin>
-            <h2 id="parcours-title" className="display">Mon<br />parcours<span>.</span></h2>
-            <ol className="story-index">
-              {chapters.map((chapter, index) => (
-                <li key={chapter.title} data-story-step>
-                  <a href={`#chapitre-${index + 1}`}>{chapter.title}</a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-        <ol className="story-chapters">
+        <h2 id="parcours-title" className="display">Mon parcours<span>.</span></h2>
+        <ol className="story-index">
           {chapters.map((chapter, index) => (
-            <li key={chapter.title} className="chapter" id={`chapitre-${index + 1}`} data-chapter>
-              <p className="meta chapter-name">{chapter.title}</p>
-              <h3 className="mask"><span data-scroll-title>{chapter.heading}</span></h3>
-              <p>{chapter.text}</p>
+            <li key={chapter.title}>
+              <a href={`#chapitre-${index + 1}`} className={index === activeChapter ? 'is-current' : undefined}
+                onClick={event => openChapter(event, index)}>
+                {chapter.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+        <ol className="story-chapters" ref={trackRef} tabIndex={0} aria-labelledby="parcours-title" onScroll={updateActiveChapter}>
+          {chapters.map((chapter, index) => (
+            <li key={chapter.title} className="chapter" id={`chapitre-${index + 1}`}
+              data-position={index === activeChapter ? 'current' : index < activeChapter ? 'previous' : 'next'}>
+              <div className="chapter-panel">
+                <p className="meta chapter-name">{chapter.title}</p>
+                <h3>{chapter.heading}</h3>
+                <p>{chapter.text}</p>
+              </div>
             </li>
           ))}
         </ol>

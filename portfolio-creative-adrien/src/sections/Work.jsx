@@ -1,36 +1,36 @@
-import { useRef } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw, X } from 'lucide-react';
 import { ProjectMedia, Technologies } from '../components/ProjectMedia';
+import { OriginalProjects } from './OriginalSections';
 import { gallery, projects } from '../data/portfolio';
 
-function FeatureVisual({ project }) {
-  const action = project.url ? 'Voir le projet' : 'Voir le code';
-
+function FeatureVisual({ project, onOpen, buttonRef }) {
   return (
-    <a className="feature-visual" href={project.url || project.source} target="_blank" rel="noopener" aria-label={`${action} · ${project.name}`} data-image-reveal>
-      <div className="project-screen" data-image-depth>
+    <button type="button" className="feature-visual" onClick={onOpen} ref={buttonRef}
+      aria-label={`Voir la fiche · ${project.name}`}>
+      <div className="project-screen">
         <ProjectMedia project={project} sizes="(min-width: 1024px) 65vw, 90vw" />
       </div>
       {project.mobileImage && (
-        <div className="device" data-device-depth>
+        <div className="device">
           <img src={project.mobileImage} alt={`Capture mobile de ${project.name}`} loading="lazy" decoding="async" />
         </div>
       )}
-    </a>
+    </button>
   );
 }
 
-function FeaturedProject({ project }) {
+function ProjectDetails({ project, onClose, buttonRef }) {
   return (
-    <article className="feature" id={project.id} data-theme={project.theme}>
-      <header className="feature-heading">
-        <h3 className="mask"><span data-scroll-title>{project.name}</span></h3>
-        <span className="meta feature-type">{project.type}</span>
-      </header>
-      <FeatureVisual project={project} />
+    <>
+      <button type="button" className="ring-back-return" onClick={onClose} ref={buttonRef} aria-label="Retour à la capture" />
+      <h3 className="ring-back-heading">{project.name}</h3>
+      <p>{project.description}</p>
       <div className="feature-copy">
         <div>
-          <p className="feature-lead">{project.description}</p>
+          <figure className="ring-back-preview">
+            <ProjectMedia project={project} sizes="(min-width: 760px) 25vw, 75vw" />
+          </figure>
           <Technologies items={project.tech} />
           <div className="link-row">
             <a className="button button-accent project-cta" href={project.url || project.source} target="_blank" rel="noopener">
@@ -45,7 +45,124 @@ function FeaturedProject({ project }) {
           {project.refresh && <div><dt>Actualisation</dt><dd>{project.refresh}</dd></div>}
         </dl>
       </div>
-    </article>
+    </>
+  );
+}
+
+function projectFromHash() {
+  const match = projects.findIndex(project => `#${project.id}` === location.hash);
+  return match < 0 ? 0 : match;
+}
+
+function ProjectsRing() {
+  const [index, setIndex] = useState(projectFromHash);
+  const [flipped, setFlipped] = useState(false);
+  const frontButton = useRef(null);
+  const backButton = useRef(null);
+  const swipe = useRef(null);
+
+  function flipCard(showBack) {
+    setFlipped(showBack);
+    requestAnimationFrame(() => (showBack ? backButton : frontButton).current?.focus({ preventScroll: true }));
+  }
+  const project = projects[index];
+  const previous = (index + projects.length - 1) % projects.length;
+  const next = (index + 1) % projects.length;
+
+  useEffect(() => {
+    const syncProject = () => {
+      setFlipped(false);
+      setIndex(projectFromHash());
+    };
+    window.addEventListener('hashchange', syncProject);
+    return () => window.removeEventListener('hashchange', syncProject);
+  }, []);
+
+  function selectProject(selected) {
+    if (selected === index) return;
+    const hash = `#${projects[selected].id}`;
+    if (location.hash !== hash) history.replaceState(history.state, '', hash);
+    setFlipped(false);
+    setIndex(selected);
+  }
+
+  function startSwipe(event) {
+    const { clientX, clientY } = event.touches[0];
+    swipe.current = { clientX, clientY };
+  }
+
+  function finishSwipe(event) {
+    if (!swipe.current) return;
+    const dx = event.changedTouches[0].clientX - swipe.current.clientX;
+    const dy = event.changedTouches[0].clientY - swipe.current.clientY;
+    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    swipe.current.moved = true;
+    selectProject(dx < 0 ? next : previous);
+  }
+
+  return (
+    <>
+      <nav className="project-index" aria-label="Accès direct aux projets">
+        {projects.map((item, position) => (
+          <a key={item.id} href={`#${item.id}`} aria-current={position === index ? 'true' : undefined}
+            onClick={event => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              selectProject(position);
+            }}>
+            {item.name}
+          </a>
+        ))}
+      </nav>
+      <article className="feature project-ring" id={project.id} data-theme={project.theme}>
+        <div className="ring-stage" onTouchStart={startSwipe} onTouchEnd={finishSwipe}
+          onTouchCancel={() => { swipe.current = null; }}
+          onClickCapture={event => {
+            if (event.detail && swipe.current?.moved) {
+              event.preventDefault();
+              event.stopPropagation();
+              swipe.current = null;
+            }
+          }}>
+          {projects.map((item, position) => {
+            const placement = position === index ? 'front' : position === previous ? 'left' : position === next ? 'right' : 'back';
+            const isNeighbor = placement === 'left' || placement === 'right';
+            const isActive = placement === 'front';
+            const showBack = isActive && flipped;
+            return (
+              <div key={item.id} className="ring-slide" data-placement={placement} data-theme={item.theme}>
+                <div className="ring-flip" data-flipped={showBack}>
+                  <div className="ring-face ring-face-front" inert={!isActive || showBack}>
+                    <FeatureVisual project={item} onOpen={() => flipCard(true)} buttonRef={isActive ? frontButton : null} />
+                  </div>
+                  <div className="ring-face ring-face-back" inert={!showBack}>
+                    <ProjectDetails project={item} onClose={() => flipCard(false)} buttonRef={isActive ? backButton : null} />
+                  </div>
+                </div>
+                {isNeighbor && (
+                  <button type="button" className="ring-select" onClick={() => selectProject(position)}
+                    aria-label={`Afficher ${item.name}`} />
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div className="ring-caption">
+          <button type="button" className="icon-button ring-arrow" onClick={() => selectProject(previous)} aria-label="Projet précédent"><ArrowLeft aria-hidden="true" /></button>
+          <header className="feature-heading" aria-live="polite">
+            <h3>{project.name}</h3>
+            <span className="meta feature-type">{project.type}</span>
+            <p className="feature-lead">{project.description}</p>
+          </header>
+          <button type="button" className="icon-button ring-arrow" onClick={() => selectProject(next)} aria-label="Projet suivant"><ArrowRight aria-hidden="true" /></button>
+        </div>
+        {!flipped && (
+          <button type="button" className="ring-details-toggle" onClick={() => flipCard(true)}>
+            Voir la fiche du projet <RotateCcw size={16} aria-hidden="true" />
+          </button>
+        )}
+      </article>
+    </>
   );
 }
 
@@ -80,25 +197,22 @@ function GalleryEntry({ project }) {
   );
 }
 
-export function Work() {
+export function Work({ originalLayout }) {
   return (
     <>
-      <section className="work" id="projets" aria-labelledby="projets-title">
-        <div className="page-contours" aria-hidden="true" />
-        <div className="wrap">
-          <h2 className="display mask" id="projets-title"><span data-scroll-title>Projets choisis<span>.</span></span></h2>
-          <nav className="project-index" aria-label="Accès direct aux projets">
-            {projects.map(project => <a key={project.id} href={`#${project.id}`}>{project.name}</a>)}
-          </nav>
-          <div className="feature-list">
-            {projects.map(project => <FeaturedProject key={project.id} project={project} />)}
+      {originalLayout ? <OriginalProjects /> : (
+        <section className="work" id="projets" aria-labelledby="projets-title">
+          <div className="page-contours" aria-hidden="true" />
+          <div className="wrap">
+            <h2 className="display" id="projets-title">Mes projets<span>.</span></h2>
+            <ProjectsRing />
           </div>
-        </div>
-      </section>
+        </section>
+      )}
       <section className="gallery" aria-labelledby="galerie-title">
         <div className="page-contours" aria-hidden="true" />
         <div className="wrap">
-          <h2 className="display" id="galerie-title">Autres projets<span>.</span></h2>
+          <h2 className="display" id="galerie-title">{originalLayout ? 'Autres projets' : 'Mes autres projets'}<span>.</span></h2>
           <div className="gallery-grid">
             {gallery.map(project => <GalleryEntry key={project.id} project={project} />)}
           </div>

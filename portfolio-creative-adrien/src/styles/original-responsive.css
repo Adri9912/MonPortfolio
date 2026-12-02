@@ -1,0 +1,48 @@
+.original-responsive {
+  .story, .work { padding-block: var(--space); overflow-anchor: auto; }
+  .story-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 6%; }
+  .story .display { font-size: clamp(3.6rem, 7.3vw, 7.5rem); }
+  .story-index { grid-template-columns: none; gap: 0; max-width: 330px; margin-top: 38px; }
+  .story-chapters { display: block; }
+  .chapter { display: flex; flex-direction: column; justify-content: center; min-height: clamp(270px, 48vh, 530px); border-top: 1px solid var(--light-line); padding-block: 34px; }
+  .chapter-name { margin-bottom: 24px; color: var(--teal-text); }
+  .chapter h3 { font-size: clamp(2.6rem, 6.7vw, 7rem); line-height: .82; text-wrap: wrap; }
+  .chapter:nth-child(2) h3 { color: var(--teal-text); }
+
+  #projets { min-block-size: auto; scroll-margin-block-start: 24px; }
+  .work .display, .gallery .display { font-size: clamp(3.8rem, 9vw, 9rem); }
+  .work .display { margin-bottom: clamp(20px, 3.5vw, 46px); }
+  .feature + .feature { margin-top: clamp(72px, 13vw, 186px); }
+  .feature-visual:has(.device) .project-screen { width: 72%; margin-right: 14%; }
+  [data-theme="board"] .project-screen { margin-left: 6%; }
+  .feature-visual::after { display: none; }
+
+  .skill-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .skills .display { font-size: clamp(3.3rem, 7.5vw, 7.4rem); }
+  .skill-row:not([hidden]) { display: block; padding: 15px 0 19px; }
+  .skill-row h3 { display: block; font: 700 clamp(1.6rem, 3vw, 2.5rem)/1 var(--display); }
+  .skill-row ul { gap: 7px 15px; margin-top: 10px; color: var(--page-muted); font-size: .91rem; }
+  .skill-row li { padding: 0; border: 0; background: none; font-size: inherit; }
+
+  @media (width > 680px) {
+    [data-theme="board"] .project-screen { width: 75%; }
+  }
+  @media (max-width: 680px) {
+    .story-grid { grid-template-columns: 1fr; gap: 33px; }
+    .story-index { max-width: none; margin-top: 22px; }
+    .chapter { min-height: 0; padding-block: 32px 38px; }
+    .chapter-name { margin-bottom: 14px; }
+    .chapter p:last-child { margin-top: 12px; }
+    .skills .display { font-size: clamp(2.7rem, 12vw, 5rem); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .story .page-contours::before, .feature-visual::before { animation: project-contours 8s ease-in-out infinite alternate; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .feature-visual { transition: scale 280ms var(--out); }
+    .feature-visual:hover { scale: 1.018; }
+    .feature-visual:hover .project-screen img { transform: none; }
+    :is(.story-chapters, [data-story-pin] > *, .work .feature-list, .skills > .wrap) { transition: scale 320ms var(--out); }
+    .story:hover :is(.story-chapters, [data-story-pin] > *), .work:hover .feature-list, .skills:hover > .wrap { scale: 1.008; }
+  }
+}
