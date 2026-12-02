@@ -3,7 +3,7 @@ import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { profile } from '../data/portfolio';
 
 const links = [
-  ['Mon parcours', '#parcours'], ['Projets', '#projets'], ['Compétences', '#competences'],
+  ['Mon parcours', '#parcours'], ['Mes projets', '#projets'], ['Compétences', '#competences'],
 ];
 
 const themeStorageKey = 'portfolio-color-mode';
@@ -54,10 +54,10 @@ function ThemeToggle() {
   );
 }
 
-export function Navigation({ contactPage = false }) {
+export function Navigation({ contactPage = false, originalLayout = false }) {
   const menu = useRef(null);
   const [open, setOpen] = useState(false);
-  const sectionLinks = links.map(([label, hash]) => [label, contactPage ? `./${hash}` : hash]);
+  const sectionLinks = links.map(([label, hash]) => [originalLayout && hash === '#projets' ? 'Projets' : label, contactPage ? `./${hash}` : hash]);
   const contactLink = './contact.html';
 
   return (

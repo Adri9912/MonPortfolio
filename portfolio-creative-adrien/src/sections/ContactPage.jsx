@@ -3,10 +3,10 @@ import { Navigation } from '../components/Navigation';
 import { PageSignature } from '../components/PageSignature';
 import { profile } from '../data/portfolio';
 
-export function ContactPage() {
+export function ContactPage({ originalLayout }) {
   return (
     <div id="haut">
-      <Navigation contactPage />
+      <Navigation contactPage originalLayout={originalLayout} />
       <main className="contact-page" id="contenu" tabIndex={-1}>
         <div className="page-contours" aria-hidden="true" />
         <div className="wrap">

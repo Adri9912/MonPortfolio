@@ -20,7 +20,7 @@ export const chapters = [
 export const projects = [
   {
     id: 'ligue-1-live', name: 'Ligue 1 Live', type: 'Projet personnel',
-    description: 'Les matchs, résultats et classements de Ligue 1 au même endroit.',
+    description: 'Les matchs, résultats et classements de Ligue 1 au même endroit. On peut filtrer par club, et les scores se rafraîchissent plus souvent pendant les matchs.',
     image: 'ligue1-live-apercu', mobileImage: './assets/ligue1-live-mobile.webp', tech: ['Vue 3', 'Laravel', 'Tailwind CSS', 'Highlightly'],
     role: 'J’ai conçu l’interface Vue, relié Laravel à l’API Highlightly et mis en place le cache et le rafraîchissement automatique.',
     shipped: 'Calendrier, scores, classement, filtre par club et actualités. Les comptes, les favoris et les rappels dépendent de la configuration.',
@@ -29,7 +29,7 @@ export const projects = [
   },
   {
     id: 'evolift', name: 'Evolift', type: 'Projet personnel · V1',
-    description: 'Un carnet de musculation pour suivre ses séances et sa progression.',
+    description: 'Un carnet de musculation pour suivre ses séances et sa progression. On peut créer ses programmes, retrouver son historique et visualiser ses progrès sur des graphiques.',
     image: 'evolift-v1-apercu', mobileImage: './assets/evolift-mobile.webp', tech: ['React', 'Vite', 'Tailwind CSS', 'PWA'],
     role: 'J’ai développé la première version, des programmes au suivi des séances.',
     shipped: 'Programmes, historique, graphiques de progression, sauvegarde locale et export.',
@@ -37,7 +37,7 @@ export const projects = [
   },
   {
     id: 'build-ton-pc', theme: 'coral', name: 'Build ton PC', type: 'Projet personnel · Prototype',
-    description: 'Un configurateur pour préparer un PC selon son budget ou améliorer sa configuration actuelle.',
+    description: 'Un configurateur pour préparer un PC selon son budget ou améliorer sa configuration actuelle. On peut choisir les pièces à conserver ou à remplacer et estimer le coût de la configuration.',
     image: 'build-ton-pc-apercu', mobileImage: './assets/build-ton-pc-mobile.webp',
     tech: ['Vue 3', 'JavaScript', 'Vite', 'CSS', 'localStorage'],
     role: 'Conception de l’interface et développement du configurateur, de la sélection des pièces à la sauvegarde des builds.',
@@ -46,7 +46,7 @@ export const projects = [
   },
   {
     id: 'job-board', theme: 'board', name: 'Job Board', type: 'Epitech · En binôme',
-    description: 'Une plateforme de recrutement, de la publication d’une offre à la candidature.',
+    description: 'Une plateforme de recrutement, de la publication d’une offre à la candidature. Le projet couvre la consultation des offres, la gestion des candidatures et l’administration des accès par rôle.',
     image: 'job-board-offres', tech: ['Laravel', 'PHP', 'MySQL', 'HTML/CSS/JS'],
     role: 'En binôme, j’ai créé des routes avec Laravel pour relier le frontend au backend et participé aux tests.',
     shipped: 'Consultation et gestion des offres, candidatures et administration avec des accès par rôle.',

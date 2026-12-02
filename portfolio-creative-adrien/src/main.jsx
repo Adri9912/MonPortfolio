@@ -1,18 +1,32 @@
-import { StrictMode, useLayoutEffect, useRef } from 'react';
+import { StrictMode, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800.css';
 import { Navigation } from './components/Navigation';
 import { Hero, Story } from './sections/Opening';
+import { OriginalStory, OriginalSkills } from './sections/OriginalSections';
 import { Work } from './sections/Work';
 import { Skills, Contact } from './sections/Closing';
 import { ContactPage } from './sections/ContactPage';
 import { usePortfolioMotion } from './animations/usePortfolioMotion';
 import './styles/site.css';
+import './styles/original-responsive.css';
 
-function App() {
+const narrowLayout = matchMedia('(width < 900px)');
+
+function subscribeToLayout(callback) {
+  narrowLayout.addEventListener('change', callback);
+  return () => narrowLayout.removeEventListener('change', callback);
+}
+
+function Portfolio({ contactPage }) {
+  const originalLayout = useSyncExternalStore(subscribeToLayout, () => narrowLayout.matches);
+  return contactPage ? <ContactPage originalLayout={originalLayout} /> : <App originalLayout={originalLayout} />;
+}
+
+function App({ originalLayout }) {
   const root = useRef(null);
-  usePortfolioMotion(root);
+  usePortfolioMotion(root, originalLayout);
 
   useLayoutEffect(() => {
     const hash = window.location.hash;
@@ -22,20 +36,26 @@ function App() {
     let cancelled = false;
     document.fonts.ready.then(() => {
       if (!cancelled && window.location.hash === hash) {
-        target.scrollIntoView({ behavior: 'instant' });
+        const section = target.matches('.project-ring') ? target.closest('.work') : target;
+        section.scrollIntoView({ behavior: 'instant' });
+        const track = target.closest('.story-chapters');
+        if (track && track.scrollWidth > track.clientWidth) {
+          document.getElementById(track.getAttribute('aria-labelledby'))
+            .scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
       }
     });
     return () => { cancelled = true; };
   }, []);
 
   return (
-    <div id="haut" ref={root}>
-      <Navigation />
+    <div id="haut" ref={root} className={originalLayout ? 'original-responsive' : undefined}>
+      <Navigation originalLayout={originalLayout} />
       <main id="contenu" tabIndex={-1}>
         <Hero />
-        <Story />
-        <Work />
-        <Skills />
+        {originalLayout ? <OriginalStory /> : <Story />}
+        <Work originalLayout={originalLayout} />
+        {originalLayout ? <OriginalSkills /> : <Skills />}
       </main>
       <Contact />
     </div>
@@ -43,6 +63,12 @@ function App() {
 }
 
 const mount = document.getElementById('root');
-createRoot(mount).render(
-  <StrictMode>{mount.dataset.page === 'contact' ? <ContactPage /> : <App />}</StrictMode>
-);
+const root = createRoot(mount);
+
+if (import.meta.env.DEV && new URLSearchParams(location.search).has('maquettes-projets')) {
+  import('./previews/ProjectPreviews').then(({ default: ProjectPreviews }) => {
+    root.render(<StrictMode><ProjectPreviews /></StrictMode>);
+  });
+} else {
+  root.render(<StrictMode><Portfolio contactPage={mount.dataset.page === 'contact'} /></StrictMode>);
+}
