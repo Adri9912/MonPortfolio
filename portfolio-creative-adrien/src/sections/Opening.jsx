@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowDownRight } from 'lucide-react';
-import { ChapterControls, useArc, usePanoramaGesture } from '../components/Panorama';
+import { ArrowDown, ChevronDown } from 'lucide-react';
+import { ChapterControls, useArc, usePanoramaGesture, wrapCard } from '../components/Panorama';
 import { chapters, profile } from '../data/portfolio';
+
+function closeExploreMenu(event) {
+  event.currentTarget.closest('details').open = false;
+}
 
 export function Hero() {
   return (
@@ -24,7 +28,18 @@ export function Hero() {
             <p className="hero-role">Développement Web<br />&amp; Gestion de Projet Digital</p>
             <p className="availability hero-mobile-availability">{profile.availability}</p>
             <p className="hero-description">Étudiant à Epitech Lyon, je développe des applications web et m’appuie sur mon expérience en management de projet.</p>
-            <a className="button button-accent" href="#projets">Explorer mes projets <ArrowDownRight aria-hidden="true" /></a>
+            <details className="hero-explore" onKeyDown={event => {
+              if (event.key !== 'Escape' || !event.currentTarget.open) return;
+              event.currentTarget.open = false;
+              event.currentTarget.querySelector('summary').focus();
+            }}>
+              <summary className="button button-accent">Explorer <ChevronDown aria-hidden="true" /></summary>
+              <nav aria-label="Explorer le portfolio">
+                <a href="#parcours" onClick={closeExploreMenu}>Mon parcours</a>
+                <a href="#projets" onClick={closeExploreMenu}>Mes projets</a>
+                <a href="#competences" onClick={closeExploreMenu}>Compétences</a>
+              </nav>
+            </details>
           </div>
         </div>
       </div>
@@ -53,14 +68,15 @@ export function Story({ panorama, preference }) {
   }, []);
 
   function selectChapter(index, animate = true) {
-    if (index < 0 || index >= chapters.length || index === activeChapter) return;
+    const selected = wrapCard(index, chapters.length);
+    if (selected === activeChapter) return;
     track.current.dataset.instant = String(!animate);
-    history.pushState(history.state, '', `#chapitre-${index + 1}`);
-    setActiveChapter(index);
+    history.pushState(history.state, '', `#chapitre-${selected + 1}`);
+    setActiveChapter(selected);
   }
 
   useArc(track, panorama, activeChapter);
-  const gestures = usePanoramaGesture((direction, animate) => selectChapter(activeChapter + direction, animate), panorama);
+  const gestures = usePanoramaGesture(track, (direction, animate) => selectChapter(activeChapter + direction, animate), panorama);
 
   return (
     <section className="story" id="parcours" aria-labelledby="parcours-title">
@@ -86,7 +102,8 @@ export function Story({ panorama, preference }) {
         <ol className={`story-chapters ${panorama ? 'arc-stage' : 'flat-story'}`} ref={track}
           tabIndex={panorama ? 0 : undefined} aria-labelledby="parcours-title" {...gestures}>
           {chapters.map((chapter, index) => {
-            const distance = Math.abs(index - activeChapter);
+            const difference = Math.abs(index - activeChapter);
+            const distance = Math.min(difference, chapters.length - difference);
             return (
               <li key={chapter.title} className="chapter" id={`chapitre-${index + 1}`} data-distance={distance}>
                 <div className="chapter-panel" inert={panorama && distance !== 0}>

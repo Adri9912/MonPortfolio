@@ -27,26 +27,30 @@ function ProjectDetails({ project, onClose, buttonRef }) {
       <button type="button" className="ring-back-return" onClick={onClose} ref={buttonRef} aria-label="Retour à la capture">
         <RotateCcw size={18} aria-hidden="true" />
       </button>
-      <h3 className="ring-back-heading">{project.name}</h3>
-      <p>{project.description}</p>
-      <div className="feature-copy">
-        <div>
-          <figure className="ring-back-preview">
-            <ProjectMedia project={project} sizes="(min-width: 760px) 25vw, 75vw" />
-          </figure>
-          <Technologies items={project.tech} />
-          <div className="link-row">
-            <a className="button button-accent project-cta" href={project.url || project.source} target="_blank" rel="noopener">
-              {project.url ? 'Voir le projet' : 'Voir sur GitHub'} <ArrowUpRight aria-hidden="true" />
-            </a>
-            {project.url && project.source && <a className="text-link" href={project.source} target="_blank" rel="noopener">Voir le code <ArrowUpRight aria-hidden="true" /></a>}
+      <div className="ring-back-header">
+        <figure className="ring-back-preview">
+          <ProjectMedia project={project} sizes="(min-width: 760px) 152px, 96px" />
+        </figure>
+        <h3 className="ring-back-heading">{project.name}</h3>
+      </div>
+      <div className="ring-back-content" tabIndex={0} role="group" aria-label="Détails du projet">
+        <p>{project.description}</p>
+        <div className="feature-copy">
+          <div>
+            <Technologies items={project.tech} />
+            <div className="link-row">
+              <a className="button button-accent project-cta" href={project.url || project.source} target="_blank" rel="noopener">
+                {project.url ? 'Voir le projet' : 'Voir sur GitHub'} <ArrowUpRight aria-hidden="true" />
+              </a>
+              {project.url && project.source && <a className="text-link" href={project.source} target="_blank" rel="noopener">Voir le code <ArrowUpRight aria-hidden="true" /></a>}
+            </div>
           </div>
+          <dl className="feature-facts">
+            <div><dt>Mon rôle</dt><dd>{project.role}</dd></div>
+            <div><dt>Réalisé</dt><dd>{project.shipped}</dd></div>
+            {project.refresh && <div><dt>Actualisation</dt><dd>{project.refresh}</dd></div>}
+          </dl>
         </div>
-        <dl className="feature-facts">
-          <div><dt>Mon rôle</dt><dd>{project.role}</dd></div>
-          <div><dt>Réalisé</dt><dd>{project.shipped}</dd></div>
-          {project.refresh && <div><dt>Actualisation</dt><dd>{project.refresh}</dd></div>}
-        </dl>
       </div>
     </>
   );
@@ -90,8 +94,9 @@ function ProjectsRing({ panorama }) {
     setIndex(selected);
   }
 
-  useArc(stage, panorama, index, true);
+  useArc(stage, panorama, index);
   const gestures = usePanoramaGesture(
+    stage,
     (direction, animate) => selectProject(direction < 0 ? previous : next, animate),
     !flipped,
   );

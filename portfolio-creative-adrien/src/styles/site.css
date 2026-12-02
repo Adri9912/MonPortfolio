@@ -387,15 +387,6 @@ dialog::backdrop { background: #11120fe0; }
 
 .skills { padding-block: var(--space); background: linear-gradient(155deg, var(--page-gradient), var(--page-bg)); }
 .skills .display { font-size: clamp(2.7rem, 8vw, 6rem); }
-.skill-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-block: clamp(24px, 4vw, 46px) 20px; }
-.skill-filters button {
-  min-height: 44px;
-  padding: 8px 13px;
-  border: 1px solid var(--page-line);
-  border-radius: 8px;
-  background: var(--panel);
-}
-.skill-filters button[aria-pressed="true"] { border-color: var(--page-accent); background: var(--page-accent); color: var(--page-bg); }
 .skill-results { border-bottom: 1px solid var(--page-line); }
 .skill-row:not([hidden]) {
   display: grid;
@@ -409,9 +400,6 @@ dialog::backdrop { background: #11120fe0; }
 .skill-row h3 svg { color: var(--page-accent); }
 .skill-row ul { display: flex; flex-wrap: wrap; gap: 8px; }
 .skill-row li { padding: 7px 11px; border: 1px solid var(--page-line); border-radius: 6px; background: var(--panel); font-size: .88rem; }
-@media (hover: hover) and (pointer: fine) {
-  .skill-filters button:hover { border-color: var(--page-accent); }
-}
 @media (max-width: 680px) {
   .skill-row:not([hidden]) { grid-template-columns: 1fr; }
 }
