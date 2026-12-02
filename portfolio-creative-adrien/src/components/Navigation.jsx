@@ -74,7 +74,7 @@ export function Navigation({ contactPage = false, originalLayout = false }) {
           {sectionLinks.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <div className="header-actions">
-          <a className="header-contact" href={contactLink} aria-current={contactPage ? 'page' : undefined}>Me contacter <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a className="header-contact" href={contactLink} aria-current={contactPage ? 'page' : undefined}>{originalLayout ? 'Contact' : 'Me contacter'} <ArrowUpRight size={16} aria-hidden="true" /></a>
           <ThemeToggle />
           <button className="icon-button menu-toggle" aria-label="Ouvrir le menu" aria-expanded={open}
             aria-controls="menu" onClick={() => { menu.current.showModal(); setOpen(true); }}>

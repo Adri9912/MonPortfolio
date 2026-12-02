@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ChevronDown } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ChevronDown } from 'lucide-react';
 import { ChapterControls, useArc, usePanoramaGesture, wrapCard } from '../components/Panorama';
 import { chapters, profile } from '../data/portfolio';
 
@@ -7,7 +7,7 @@ function closeExploreMenu(event) {
   event.currentTarget.closest('details').open = false;
 }
 
-export function Hero() {
+export function Hero({ originalLayout }) {
   return (
     <section className="hero wrap" aria-labelledby="titre">
       <div className="hero-stage">
@@ -28,7 +28,9 @@ export function Hero() {
             <p className="hero-role">Développement Web<br />&amp; Gestion de Projet Digital</p>
             <p className="availability hero-mobile-availability">{profile.availability}</p>
             <p className="hero-description">Étudiant à Epitech Lyon, je développe des applications web et m’appuie sur mon expérience en management de projet.</p>
-            <details className="hero-explore" onKeyDown={event => {
+            {originalLayout ? (
+              <a className="button button-accent" href="#projets">Explorer mes projets <ArrowDownRight aria-hidden="true" /></a>
+            ) : <details className="hero-explore" onKeyDown={event => {
               if (event.key !== 'Escape' || !event.currentTarget.open) return;
               event.currentTarget.open = false;
               event.currentTarget.querySelector('summary').focus();
@@ -39,7 +41,7 @@ export function Hero() {
                 <a href="#projets" onClick={closeExploreMenu}>Mes projets</a>
                 <a href="#competences" onClick={closeExploreMenu}>Compétences</a>
               </nav>
-            </details>
+            </details>}
           </div>
         </div>
       </div>

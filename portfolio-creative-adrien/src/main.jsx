@@ -36,7 +36,7 @@ function App({ originalLayout }) {
   const root = useRef(null);
   const [spatial, setSpatial] = useState(true);
   const reduce = useSyncExternalStore(subscribeToMotion, () => reducedMotion.matches);
-  const panorama = supportsPanorama && spatial && !reduce;
+  const panorama = !originalLayout && supportsPanorama && spatial && !reduce;
   usePortfolioMotion(root, originalLayout);
 
   useLayoutEffect(() => {
@@ -54,7 +54,7 @@ function App({ originalLayout }) {
     return () => { cancelled = true; };
   }, []);
 
-  const preference = supportsPanorama && !reduce && (
+  const preference = !originalLayout && supportsPanorama && !reduce && (
     <div className="wrap panorama-preference">
       <button type="button" aria-pressed={panorama} onClick={() => setSpatial(value => !value)}>Galeries 3D</button>
     </div>
@@ -64,9 +64,9 @@ function App({ originalLayout }) {
     <div id="haut" ref={root} className={originalLayout ? 'original-responsive' : undefined}>
       <Navigation originalLayout={originalLayout} />
       <main id="contenu" tabIndex={-1}>
-        <Hero />
-        {originalLayout && !panorama
-          ? <OriginalStory preference={preference} />
+        <Hero originalLayout={originalLayout} />
+        {originalLayout
+          ? <OriginalStory />
           : <Story panorama={panorama} preference={preference} />}
         <Work originalLayout={originalLayout} panorama={panorama} />
         {originalLayout ? <OriginalSkills /> : <Skills />}
