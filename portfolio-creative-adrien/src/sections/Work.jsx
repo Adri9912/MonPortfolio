@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw, X } from 'lucide-react';
+import { useArc, usePanoramaGesture } from '../components/Panorama';
 import { ProjectMedia, Technologies } from '../components/ProjectMedia';
 import { OriginalProjects } from './OriginalSections';
 import { gallery, projects } from '../data/portfolio';
@@ -23,27 +24,33 @@ function FeatureVisual({ project, onOpen, buttonRef }) {
 function ProjectDetails({ project, onClose, buttonRef }) {
   return (
     <>
-      <button type="button" className="ring-back-return" onClick={onClose} ref={buttonRef} aria-label="Retour à la capture" />
-      <h3 className="ring-back-heading">{project.name}</h3>
-      <p>{project.description}</p>
-      <div className="feature-copy">
-        <div>
-          <figure className="ring-back-preview">
-            <ProjectMedia project={project} sizes="(min-width: 760px) 25vw, 75vw" />
-          </figure>
-          <Technologies items={project.tech} />
-          <div className="link-row">
-            <a className="button button-accent project-cta" href={project.url || project.source} target="_blank" rel="noopener">
-              {project.url ? 'Voir le projet' : 'Voir sur GitHub'} <ArrowUpRight aria-hidden="true" />
-            </a>
-            {project.url && project.source && <a className="text-link" href={project.source} target="_blank" rel="noopener">Voir le code <ArrowUpRight aria-hidden="true" /></a>}
+      <button type="button" className="ring-back-return" onClick={onClose} ref={buttonRef} aria-label="Retour à la capture">
+        <RotateCcw size={18} aria-hidden="true" />
+      </button>
+      <div className="ring-back-header">
+        <figure className="ring-back-preview">
+          <ProjectMedia project={project} sizes="(min-width: 760px) 152px, 96px" />
+        </figure>
+        <h3 className="ring-back-heading">{project.name}</h3>
+      </div>
+      <div className="ring-back-content" tabIndex={0} role="group" aria-label="Détails du projet">
+        <p>{project.description}</p>
+        <div className="feature-copy">
+          <div>
+            <Technologies items={project.tech} />
+            <div className="link-row">
+              <a className="button button-accent project-cta" href={project.url || project.source} target="_blank" rel="noopener">
+                {project.url ? 'Voir le projet' : 'Voir sur GitHub'} <ArrowUpRight aria-hidden="true" />
+              </a>
+              {project.url && project.source && <a className="text-link" href={project.source} target="_blank" rel="noopener">Voir le code <ArrowUpRight aria-hidden="true" /></a>}
+            </div>
           </div>
+          <dl className="feature-facts">
+            <div><dt>Mon rôle</dt><dd>{project.role}</dd></div>
+            <div><dt>Réalisé</dt><dd>{project.shipped}</dd></div>
+            {project.refresh && <div><dt>Actualisation</dt><dd>{project.refresh}</dd></div>}
+          </dl>
         </div>
-        <dl className="feature-facts">
-          <div><dt>Mon rôle</dt><dd>{project.role}</dd></div>
-          <div><dt>Réalisé</dt><dd>{project.shipped}</dd></div>
-          {project.refresh && <div><dt>Actualisation</dt><dd>{project.refresh}</dd></div>}
-        </dl>
       </div>
     </>
   );
@@ -54,12 +61,12 @@ function projectFromHash() {
   return match < 0 ? 0 : match;
 }
 
-function ProjectsRing() {
+function ProjectsRing({ panorama }) {
   const [index, setIndex] = useState(projectFromHash);
   const [flipped, setFlipped] = useState(false);
   const frontButton = useRef(null);
   const backButton = useRef(null);
-  const swipe = useRef(null);
+  const stage = useRef(null);
 
   function flipCard(showBack) {
     setFlipped(showBack);
@@ -78,27 +85,21 @@ function ProjectsRing() {
     return () => window.removeEventListener('hashchange', syncProject);
   }, []);
 
-  function selectProject(selected) {
+  function selectProject(selected, animate = true) {
     if (selected === index) return;
+    stage.current.dataset.instant = String(!animate);
     const hash = `#${projects[selected].id}`;
     if (location.hash !== hash) history.replaceState(history.state, '', hash);
     setFlipped(false);
     setIndex(selected);
   }
 
-  function startSwipe(event) {
-    const { clientX, clientY } = event.touches[0];
-    swipe.current = { clientX, clientY };
-  }
-
-  function finishSwipe(event) {
-    if (!swipe.current) return;
-    const dx = event.changedTouches[0].clientX - swipe.current.clientX;
-    const dy = event.changedTouches[0].clientY - swipe.current.clientY;
-    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-    swipe.current.moved = true;
-    selectProject(dx < 0 ? next : previous);
-  }
+  useArc(stage, panorama, index);
+  const gestures = usePanoramaGesture(
+    stage,
+    (direction, animate) => selectProject(direction < 0 ? previous : next, animate),
+    !flipped,
+  );
 
   return (
     <>
@@ -108,20 +109,21 @@ function ProjectsRing() {
             onClick={event => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
-              selectProject(position);
+              selectProject(position, event.detail !== 0);
             }}>
             {item.name}
           </a>
         ))}
       </nav>
       <article className="feature project-ring" id={project.id} data-theme={project.theme}>
-        <div className="ring-stage" onTouchStart={startSwipe} onTouchEnd={finishSwipe}
-          onTouchCancel={() => { swipe.current = null; }}
-          onClickCapture={event => {
-            if (event.detail && swipe.current?.moved) {
+        <div className={`ring-stage ${panorama ? 'arc-stage' : 'flat-ring'}`} ref={stage}
+          tabIndex={0} role="group" aria-label="Galerie des projets" {...gestures}
+          onKeyDown={event => {
+            if (flipped && event.key === 'Escape') {
               event.preventDefault();
-              event.stopPropagation();
-              swipe.current = null;
+              flipCard(false);
+            } else {
+              gestures.onKeyDown(event);
             }
           }}>
           {projects.map((item, position) => {
@@ -132,15 +134,18 @@ function ProjectsRing() {
             return (
               <div key={item.id} className="ring-slide" data-placement={placement} data-theme={item.theme}>
                 <div className="ring-flip" data-flipped={showBack}>
-                  <div className="ring-face ring-face-front" inert={!isActive || showBack}>
+                  <div className="ring-face ring-face-front" inert={!isActive || showBack} aria-hidden={!isActive || showBack}>
                     <FeatureVisual project={item} onOpen={() => flipCard(true)} buttonRef={isActive ? frontButton : null} />
                   </div>
-                  <div className="ring-face ring-face-back" inert={!showBack}>
+                  <div className="ring-face ring-face-back" inert={!showBack} aria-hidden={!showBack}>
                     <ProjectDetails project={item} onClose={() => flipCard(false)} buttonRef={isActive ? backButton : null} />
                   </div>
                 </div>
-                {isNeighbor && (
-                  <button type="button" className="ring-select" onClick={() => selectProject(position)}
+                {panorama && isNeighbor && !flipped && (
+                  <button type="button" className="ring-select" onClick={() => {
+                    stage.current.focus({ preventScroll: true });
+                    selectProject(position);
+                  }}
                     aria-label={`Afficher ${item.name}`} />
                 )}
               </div>
@@ -148,13 +153,13 @@ function ProjectsRing() {
           })}
         </div>
         <div className="ring-caption">
-          <button type="button" className="icon-button ring-arrow" onClick={() => selectProject(previous)} aria-label="Projet précédent"><ArrowLeft aria-hidden="true" /></button>
+          <button type="button" className="icon-button ring-arrow" onClick={event => selectProject(previous, event.detail !== 0)} aria-label="Projet précédent"><ArrowLeft aria-hidden="true" /></button>
           <header className="feature-heading" aria-live="polite">
             <h3>{project.name}</h3>
             <span className="meta feature-type">{project.type}</span>
             <p className="feature-lead">{project.description}</p>
           </header>
-          <button type="button" className="icon-button ring-arrow" onClick={() => selectProject(next)} aria-label="Projet suivant"><ArrowRight aria-hidden="true" /></button>
+          <button type="button" className="icon-button ring-arrow" onClick={event => selectProject(next, event.detail !== 0)} aria-label="Projet suivant"><ArrowRight aria-hidden="true" /></button>
         </div>
         {!flipped && (
           <button type="button" className="ring-details-toggle" onClick={() => flipCard(true)}>
@@ -197,15 +202,15 @@ function GalleryEntry({ project }) {
   );
 }
 
-export function Work({ originalLayout }) {
+export function Work({ originalLayout, panorama }) {
   return (
     <>
-      {originalLayout ? <OriginalProjects /> : (
+      {originalLayout && !panorama ? <OriginalProjects /> : (
         <section className="work" id="projets" aria-labelledby="projets-title">
           <div className="page-contours" aria-hidden="true" />
           <div className="wrap">
             <h2 className="display" id="projets-title">Mes projets<span>.</span></h2>
-            <ProjectsRing />
+            <ProjectsRing panorama={panorama} />
           </div>
         </section>
       )}
