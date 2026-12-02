@@ -129,11 +129,11 @@
   :root { --section-screen: calc(100svh - var(--header-offset)); }
 
   .story:has(.arc-stage), #projets:has(.arc-stage),
-  .gallery, .skills, .contact {
+  .gallery, .skills {
     min-block-size: var(--section-screen);
     padding-block: clamp(16px, 3svh, 36px);
   }
-  .story:has(.arc-stage), .gallery, .skills, .contact {
+  .story:has(.arc-stage), .gallery, .skills {
     display: grid;
     align-content: center;
   }
@@ -212,7 +212,6 @@
   .skills .skill-row:not([hidden]) { padding-block: clamp(12px, 3svh, 30px); }
   .skills .skill-row h3 { font-size: clamp(1.7rem, min(4vw, 5svh), 3rem); }
   .skills .skill-row li { font-size: clamp(1rem, 1.65vw, 1.2rem); }
-  .contact-footer { margin-top: clamp(24px, 5svh, 60px); }
 
   @media (max-height: 700px) {
     .story:has(.arc-stage) .panorama-preference { position: absolute; inset-inline: 0; z-index: 3; }

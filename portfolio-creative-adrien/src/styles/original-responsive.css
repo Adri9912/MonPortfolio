@@ -9,7 +9,7 @@
   .chapter h3 { font-size: clamp(2.6rem, 6.7vw, 7rem); line-height: .82; text-wrap: wrap; }
   .chapter:nth-child(2) h3 { color: var(--teal-text); }
 
-  #projets { min-block-size: auto; scroll-margin-block-start: 24px; }
+  #projets { min-block-size: auto; }
   .work .display, .gallery .display { font-size: clamp(3.8rem, 9vw, 9rem); }
   .work .display { margin-bottom: clamp(20px, 3.5vw, 46px); }
   .feature + .feature { margin-top: clamp(72px, 13vw, 186px); }
