@@ -1,4 +1,4 @@
-import { StrictMode, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
+import { StrictMode, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800.css';
@@ -11,8 +11,16 @@ import { ContactPage } from './sections/ContactPage';
 import { usePortfolioMotion } from './animations/usePortfolioMotion';
 import './styles/site.css';
 import './styles/original-responsive.css';
+import './styles/panorama.css';
 
 const narrowLayout = matchMedia('(width < 900px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const supportsPanorama = CSS.supports('transform', 'translateZ(1px)') && 'ResizeObserver' in window;
+
+function subscribeToMotion(callback) {
+  reducedMotion.addEventListener('change', callback);
+  return () => reducedMotion.removeEventListener('change', callback);
+}
 
 function subscribeToLayout(callback) {
   narrowLayout.addEventListener('change', callback);
@@ -26,6 +34,9 @@ function Portfolio({ contactPage }) {
 
 function App({ originalLayout }) {
   const root = useRef(null);
+  const [spatial, setSpatial] = useState(true);
+  const reduce = useSyncExternalStore(subscribeToMotion, () => reducedMotion.matches);
+  const panorama = supportsPanorama && spatial && !reduce;
   usePortfolioMotion(root, originalLayout);
 
   useLayoutEffect(() => {
@@ -36,25 +47,28 @@ function App({ originalLayout }) {
     let cancelled = false;
     document.fonts.ready.then(() => {
       if (!cancelled && window.location.hash === hash) {
-        const section = target.matches('.project-ring') ? target.closest('.work') : target;
+        const section = target.closest('.project-ring, .arc-stage') ? target.closest('section') : target;
         section.scrollIntoView({ behavior: 'instant' });
-        const track = target.closest('.story-chapters');
-        if (track && track.scrollWidth > track.clientWidth) {
-          document.getElementById(track.getAttribute('aria-labelledby'))
-            .scrollIntoView({ block: 'start', behavior: 'instant' });
-        }
       }
     });
     return () => { cancelled = true; };
   }, []);
+
+  const preference = supportsPanorama && !reduce && (
+    <div className="wrap panorama-preference">
+      <button type="button" aria-pressed={panorama} onClick={() => setSpatial(value => !value)}>Galeries 3D</button>
+    </div>
+  );
 
   return (
     <div id="haut" ref={root} className={originalLayout ? 'original-responsive' : undefined}>
       <Navigation originalLayout={originalLayout} />
       <main id="contenu" tabIndex={-1}>
         <Hero />
-        {originalLayout ? <OriginalStory /> : <Story />}
-        <Work originalLayout={originalLayout} />
+        {originalLayout && !panorama
+          ? <OriginalStory preference={preference} />
+          : <Story panorama={panorama} preference={preference} />}
+        <Work originalLayout={originalLayout} panorama={panorama} />
         {originalLayout ? <OriginalSkills /> : <Skills />}
       </main>
       <Contact />

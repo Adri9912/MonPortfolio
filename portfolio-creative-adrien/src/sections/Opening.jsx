@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowDownRight } from 'lucide-react';
+import { ChapterControls, useArc, usePanoramaGesture } from '../components/Panorama';
 import { chapters, profile } from '../data/portfolio';
 
 export function Hero() {
@@ -36,69 +37,73 @@ export function Hero() {
   );
 }
 
-export function Story() {
-  const [activeChapter, setActiveChapter] = useState(0);
-  const trackRef = useRef(null);
+function chapterFromHash() {
+  const index = chapters.findIndex((_, position) => location.hash === `#chapitre-${position + 1}`);
+  return Math.max(0, index);
+}
 
-  function openChapter(event, index) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+export function Story({ panorama, preference }) {
+  const [activeChapter, setActiveChapter] = useState(chapterFromHash);
+  const track = useRef(null);
 
-    const track = trackRef.current;
-    if (track.scrollWidth <= track.clientWidth) return;
+  useEffect(() => {
+    const sync = () => setActiveChapter(chapterFromHash());
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
 
-    event.preventDefault();
-    const chapter = track.children[index];
-    const hash = `#${chapter.id}`;
-    if (window.location.hash !== hash) window.history.pushState(null, '', hash);
-
-    track.scrollTo({
-      left: chapter.offsetLeft - track.firstElementChild.offsetLeft,
-      behavior: event.detail === 0 ? 'instant' : 'smooth',
-    });
+  function selectChapter(index, animate = true) {
+    if (index < 0 || index >= chapters.length || index === activeChapter) return;
+    track.current.dataset.instant = String(!animate);
+    history.pushState(history.state, '', `#chapitre-${index + 1}`);
+    setActiveChapter(index);
   }
 
-  function updateActiveChapter({ currentTarget: track }) {
-    if (track.scrollWidth <= track.clientWidth) return;
-
-    const first = track.firstElementChild.offsetLeft;
-    const center = track.scrollLeft;
-    let closest = 0;
-    for (let index = 1; index < track.children.length; index += 1) {
-      if (Math.abs(track.children[index].offsetLeft - first - center) <
-          Math.abs(track.children[closest].offsetLeft - first - center)) {
-        closest = index;
-      }
-    }
-    setActiveChapter(closest);
-  }
+  useArc(track, panorama, activeChapter);
+  const gestures = usePanoramaGesture((direction, animate) => selectChapter(activeChapter + direction, animate), panorama);
 
   return (
     <section className="story" id="parcours" aria-labelledby="parcours-title">
       <div className="page-contours" aria-hidden="true" />
+      {preference}
       <div className="wrap story-grid">
         <h2 id="parcours-title" className="display">Mon parcours<span>.</span></h2>
         <ol className="story-index">
           {chapters.map((chapter, index) => (
             <li key={chapter.title}>
-              <a href={`#chapitre-${index + 1}`} className={index === activeChapter ? 'is-current' : undefined}
-                onClick={event => openChapter(event, index)}>
+              <a href={`#chapitre-${index + 1}`} className={index === activeChapter && panorama ? 'is-current' : undefined}
+                aria-current={index === activeChapter && panorama ? 'true' : undefined}
+                onClick={event => {
+                  if (!panorama || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  selectChapter(index, event.detail !== 0);
+                }}>
                 {chapter.title}
               </a>
             </li>
           ))}
         </ol>
-        <ol className="story-chapters" ref={trackRef} tabIndex={0} aria-labelledby="parcours-title" onScroll={updateActiveChapter}>
-          {chapters.map((chapter, index) => (
-            <li key={chapter.title} className="chapter" id={`chapitre-${index + 1}`}
-              data-position={index === activeChapter ? 'current' : index < activeChapter ? 'previous' : 'next'}>
-              <div className="chapter-panel">
-                <p className="meta chapter-name">{chapter.title}</p>
-                <h3>{chapter.heading}</h3>
-                <p>{chapter.text}</p>
-              </div>
-            </li>
-          ))}
+        <ol className={`story-chapters ${panorama ? 'arc-stage' : 'flat-story'}`} ref={track}
+          tabIndex={panorama ? 0 : undefined} aria-labelledby="parcours-title" {...gestures}>
+          {chapters.map((chapter, index) => {
+            const distance = Math.abs(index - activeChapter);
+            return (
+              <li key={chapter.title} className="chapter" id={`chapitre-${index + 1}`} data-distance={distance}>
+                <div className="chapter-panel" inert={panorama && distance !== 0}>
+                  <p className="meta chapter-name">{chapter.title}</p>
+                  <h3>{chapter.heading}</h3>
+                  <p>{chapter.text}</p>
+                </div>
+                {panorama && distance === 1 && <button type="button" className="ring-select"
+                  onClick={() => {
+                    track.current.focus({ preventScroll: true });
+                    selectChapter(index);
+                  }} aria-label={`Afficher ${chapter.title}`} />}
+              </li>
+            );
+          })}
         </ol>
+        {panorama && <ChapterControls active={activeChapter} count={chapters.length} onSelect={selectChapter} />}
       </div>
     </section>
   );

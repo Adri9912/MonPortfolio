@@ -2,10 +2,11 @@ import { ArrowUpRight } from 'lucide-react';
 import { ProjectMedia, Technologies } from '../components/ProjectMedia';
 import { chapters, projects, skills } from '../data/portfolio';
 
-export function OriginalStory() {
+export function OriginalStory({ preference }) {
   return (
     <section className="story" id="parcours" aria-labelledby="parcours-title" data-story>
       <div className="page-contours" aria-hidden="true" />
+      {preference}
       <div className="wrap story-grid">
         <div className="story-aside">
           <div data-story-pin>
