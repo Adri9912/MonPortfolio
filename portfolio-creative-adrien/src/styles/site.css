@@ -62,6 +62,7 @@
 body, h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-offset); }
+html:has(:is(#parcours, #projets, #competences):target) { scroll-behavior: auto; }
 body:has(dialog[open]) { overflow: hidden; }
 ::selection { background: var(--accent); color: var(--ink); }
 a { color: inherit; text-decoration: none; }
@@ -85,6 +86,20 @@ article[id], li[id] { scroll-margin-top: 24px; }
   padding-top: env(safe-area-inset-top, 0px);
   background: var(--page-bg);
 }
+.header[data-section="parcours"] {
+  --page-bg: var(--story-bg);
+  --page-text: var(--ink);
+  --page-muted: var(--ink);
+  --page-accent: var(--teal-text);
+  --page-line: var(--light-line);
+  --panel: var(--story-gradient);
+  color: var(--page-text);
+}
+.header[data-section="competences"] { background: var(--page-gradient); }
+.header:is([data-section="parcours"], [data-section="projets"], [data-section="competences"]) .header-row {
+  border-bottom-color: transparent;
+}
+.header[data-section="parcours"] .mark span { color: var(--teal-text); }
 
 .header-row {
   display: grid;
@@ -238,7 +253,7 @@ dialog::backdrop { background: #11120fe0; }
 .button:active, .icon-button:active { transform: translateY(1px); }
 
 .story {
-  background: linear-gradient(150deg, var(--story-bg), color-mix(in srgb, var(--story-gradient) 72%, var(--story-bg)));
+  background: linear-gradient(180deg, var(--story-bg), color-mix(in srgb, var(--story-gradient) 72%, var(--story-bg)));
   color: var(--ink); padding-block: clamp(24px, 3vw, 42px) var(--space); overflow-anchor: none;
 }
 .story-grid { display: grid; gap: clamp(20px, 3vw, 36px); }
@@ -279,7 +294,7 @@ dialog::backdrop { background: #11120fe0; }
   .chapter[data-position="next"] .chapter-panel { transform: rotateY(-18deg) scale(.96); opacity: .42; }
 }
 
-.work { --project-index-height: 54px; padding-block: clamp(24px, 3vw, 42px) var(--space); background: linear-gradient(165deg, var(--page-bg) 15%, var(--page-gradient)); overflow-anchor: none; }
+.work { --project-index-height: 54px; padding-block: clamp(24px, 3vw, 42px) var(--space); background: linear-gradient(180deg, var(--page-bg) 15%, var(--page-gradient)); overflow-anchor: none; }
 #projets {
   min-block-size: calc(100svh - var(--header-offset));
   scroll-margin-block-start: 0;
@@ -379,7 +394,7 @@ dialog::backdrop { background: #11120fe0; }
 .project-dialog p { margin-top: 22px; color: var(--page-muted); line-height: 1.6; }
 .project-dialog .button { margin-top: 18px; }
 
-.skills { padding-block: var(--space); background: linear-gradient(155deg, var(--page-gradient), var(--page-bg)); }
+.skills { padding-block: var(--space); background: linear-gradient(180deg, var(--page-gradient), var(--page-bg)); }
 .skills .display { font-size: clamp(2.7rem, 8vw, 6rem); }
 .skill-results { border-bottom: 1px solid var(--page-line); }
 .skill-row:not([hidden]) {

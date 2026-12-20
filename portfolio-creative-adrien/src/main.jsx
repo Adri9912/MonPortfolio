@@ -40,6 +40,39 @@ function App({ originalLayout }) {
   usePortfolioMotion(root, originalLayout);
 
   useLayoutEffect(() => {
+    const page = root.current;
+    const header = page.querySelector('.header');
+    const sections = [...page.querySelectorAll('#parcours, #projets, #competences')];
+    let frame = 0;
+
+    function updateHeader() {
+      frame = 0;
+      const edge = header.getBoundingClientRect().bottom + 1;
+      const section = sections.find(element => {
+        const { top, bottom } = element.getBoundingClientRect();
+        return top <= edge && bottom > edge;
+      });
+      header.dataset.section = section?.id ?? '';
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateHeader);
+    }
+
+    const layout = 'ResizeObserver' in window ? new ResizeObserver(scheduleUpdate) : null;
+    layout?.observe(page);
+    layout?.observe(header);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    updateHeader();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      layout?.disconnect();
+      window.removeEventListener('scroll', scheduleUpdate);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
     const hash = window.location.hash;
     const target = document.getElementById(hash.slice(1));
     if (!target) return;
