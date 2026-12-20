@@ -250,7 +250,7 @@ dialog::backdrop { background: #11120fe0; }
   position: absolute;
   z-index: -1;
   inset-block: 22px 0;
-  inset-inline-end: max(var(--edge), calc((100% - 1440px) / 2));
+  inset-inline-end: max(0px, calc((100% - 1440px) / 2 - var(--edge)));
   width: calc(min(1440px, 100% - 2 * var(--edge)) * .64);
   overflow: hidden;
 }
@@ -273,7 +273,7 @@ dialog::backdrop { background: #11120fe0; }
 .hero-content { padding: 26px 0 28px; }
 .hero h1 {
   width: max-content; max-width: 100%;
-  font: 800 clamp(5.5rem, min(14vw, 24svh), 15rem)/.74 var(--display);
+  font: 800 clamp(5.5rem, min(11.5vw, 22svh), 12rem)/.74 var(--display);
   letter-spacing: -.031em; text-transform: uppercase; color: var(--hero-title);
 }
 .hero-period { color: var(--accent); }
@@ -534,7 +534,7 @@ dialog::backdrop { background: #11120fe0; }
 }
 
 @media (max-width: 900px) {
-  .hero h1 { font-size: clamp(4.9rem, 16vw, 9.5rem); }
+  .hero h1 { font-size: clamp(4.9rem, 12vw, 9.5rem); }
   .hero-stage { min-height: 530px; }
 }
 
