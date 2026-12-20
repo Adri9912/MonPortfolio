@@ -39,8 +39,8 @@ export function Contact() {
         <div className="contact-footer">
           <a className="text-link social-link" href={profile.github}><img src="./assets/github.svg" width="20" height="20" alt="" /> GitHub</a>
           <a className="text-link social-link" href={profile.linkedin}><img src="./assets/linkedin.svg" width="20" height="20" alt="" /> LinkedIn</a>
+          <PageSignature />
         </div>
-        <PageSignature />
       </div>
     </footer>
   );

@@ -197,7 +197,7 @@ dialog::backdrop { background: #11120fe0; }
 }
 
 .hero { display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - var(--header-offset)); padding-top: 22px; }
-.hero-stage { position: relative; isolation: isolate; display: flex; align-items: center; min-height: 550px; }
+.hero-stage { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 550px; }
 .hero-visual { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 64%; overflow: hidden; background: var(--panel); }
 .hero-visual::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -398,13 +398,13 @@ dialog::backdrop { background: #11120fe0; }
   .skill-row:not([hidden]) { grid-template-columns: 1fr; }
 }
 
-.contact { padding-block: clamp(24px, 4svh, 42px) max(12px, env(safe-area-inset-bottom)); background: linear-gradient(125deg, var(--contact-bg), var(--contact-gradient)); color: var(--ink); }
+.contact { padding-block: clamp(20px, 3svh, 32px) max(12px, env(safe-area-inset-bottom)); background: linear-gradient(125deg, var(--contact-bg), var(--contact-gradient)); color: var(--ink); }
 .contact h2 { font: 800 clamp(3.75rem, 12vw, 11rem)/.8 var(--display); text-transform: uppercase; letter-spacing: -.025em; }
 .contact h2 span span { color: var(--teal-text); }
-.contact-actions { margin-top: 26px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.contact-actions { margin-top: 18px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
 .contact-actions p { max-width: 40ch; line-height: 1.65; }
 .contact-actions .button { flex: none; background: var(--ink); color: var(--paper); border-color: var(--ink); min-height: 64px; gap: 32px; padding: 9px 11px 9px 20px; border-radius: 10px; font-size: 1rem; }
-.contact-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: clamp(22px, 4svh, 42px); padding-top: 12px; border-top: 1px solid var(--light-line); }
+.contact-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--light-line); }
 .mail-icon {
   display: grid; place-items: center; width: 42px; height: 42px;
   border-radius: 50%; background: var(--accent); color: var(--ink);
@@ -421,7 +421,7 @@ dialog::backdrop { background: #11120fe0; }
   min-width: 44px; min-height: 44px; margin: 28px auto 0;
   font-size: 2.25rem;
 }
-.contact .page-signature { margin-top: 12px; }
+.contact-footer .page-signature { margin: 0 0 0 auto; }
 .contact .page-signature span { color: var(--teal-text); }
 
 @media (hover: hover) and (pointer: fine) {
@@ -473,7 +473,7 @@ dialog::backdrop { background: #11120fe0; }
   .menu-toggle { display: inline-grid; }
   .hero { padding-top: 0; }
   .hero-stage { display: block; min-height: 0; }
-  .hero-visual { position: relative; width: auto; height: clamp(235px, 48svh, 430px); margin-inline: calc(-1 * var(--edge)); }
+  .hero-visual { position: relative; width: auto; height: clamp(235px, 48svh, 430px); }
   .hero-visual::after { background: linear-gradient(0deg, var(--page-bg) 1%, transparent 57%); }
   .hero-visual img { object-position: 50% 30%; }
   .hero-content { position: relative; margin-top: clamp(-102px, -11svh, -56px); padding: 0 0 23px; }

@@ -9,17 +9,17 @@ function closeExploreMenu(event) {
 
 export function Hero({ originalLayout }) {
   return (
-    <section className="hero wrap" aria-labelledby="titre">
+    <section className="hero" aria-labelledby="titre">
       <div className="hero-stage">
         <div className="page-contours" aria-hidden="true" />
         <div className="hero-visual" data-opening-image>
           <div className="hero-camera" data-hero-camera>
             <img src="./assets/adrien-768.webp" srcSet="./assets/adrien-768.webp 768w, ./assets/adrien-1254.webp 1254w"
-              sizes="(max-width: 680px) 100vw, 55vw" width="1254" height="1254" fetchPriority="high"
+              sizes="(max-width: 680px) 100vw, 64vw" width="1254" height="1254" fetchPriority="high"
               alt="Portrait d’Adrien Calvayrac" data-hero-depth />
           </div>
         </div>
-        <div className="hero-content">
+        <div className="hero-content wrap">
           <h1 id="titre">
             <span className="mask"><span data-opening-line>{profile.firstName}</span></span>{' '}
             <span className="mask"><span data-opening-line>{profile.lastName}<span className="hero-period">.</span></span></span>
@@ -45,7 +45,7 @@ export function Hero({ originalLayout }) {
           </div>
         </div>
       </div>
-      <div className="hero-footer">
+      <div className="hero-footer wrap">
         <p className="availability hero-availability">{profile.availability}</p>
         <span>{profile.location}</span>
         <a href="#parcours">Défiler <ArrowDown size={16} aria-hidden="true" /></a>
