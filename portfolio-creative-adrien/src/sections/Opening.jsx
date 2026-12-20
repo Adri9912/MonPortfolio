@@ -11,6 +11,17 @@ export function Hero({ originalLayout }) {
   return (
     <section className="hero" aria-labelledby="titre">
       <div className="hero-stage">
+        <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
+          <defs>
+            <filter id="portrait-background" colorInterpolationFilters="sRGB">
+              {/* Fade only the near-white studio background before applying the portrait tone. */}
+              <feColorMatrix type="matrix" values="1 0 0 0 0
+                                                    0 1 0 0 0
+                                                    0 0 1 0 0
+                                                   -4 -8 -4 0 15.8" />
+            </filter>
+          </defs>
+        </svg>
         <div className="page-contours" aria-hidden="true" />
         <div className="hero-visual" data-opening-image>
           <div className="hero-camera" data-hero-camera>
