@@ -36,7 +36,9 @@ export function Contact() {
           <p>Un projet web, une alternance ou une conversation sur ce que nous pourrions construire ensemble.</p>
           <a className="button" href="./contact.html">Me contacter <span className="mail-icon"><ArrowUpRight aria-hidden="true" /></span></a>
         </div>
-        <div className="contact-footer">
+      </div>
+      <div className="contact-footer-band">
+        <div className="contact-footer wrap">
           <a className="text-link social-link" href={profile.github}><img src="./assets/github.svg" width="20" height="20" alt="" /> GitHub</a>
           <a className="text-link social-link" href={profile.linkedin}><img src="./assets/linkedin.svg" width="20" height="20" alt="" /> LinkedIn</a>
           <PageSignature />

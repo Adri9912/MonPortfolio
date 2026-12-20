@@ -45,10 +45,12 @@ export function Hero({ originalLayout }) {
           </div>
         </div>
       </div>
-      <div className="hero-footer wrap">
-        <p className="availability hero-availability">{profile.availability}</p>
-        <span>{profile.location}</span>
-        <a href="#parcours">Défiler <ArrowDown size={16} aria-hidden="true" /></a>
+      <div className="hero-footer-band">
+        <div className="hero-footer wrap">
+          <p className="availability hero-availability">{profile.availability}</p>
+          <span>{profile.location}</span>
+          <a href="#parcours">Défiler <ArrowDown size={16} aria-hidden="true" /></a>
+        </div>
       </div>
     </section>
   );
