@@ -246,7 +246,14 @@ dialog::backdrop { background: #11120fe0; }
   background: linear-gradient(90deg, var(--page-accent) 32%, var(--teal-text) 65%);
   opacity: .38;
 }
-.hero-visual { position: absolute; z-index: -1; inset: calc(-1 * var(--header-offset)) 0 0 auto; width: 64%; overflow: hidden; }
+.hero-visual {
+  position: absolute;
+  z-index: -1;
+  inset-block: 22px 0;
+  inset-inline-end: max(var(--edge), calc((100% - 1440px) / 2));
+  width: calc(min(1440px, 100% - 2 * var(--edge)) * .64);
+  overflow: hidden;
+}
 @media (width > 680px) {
   .hero-stage::after {
     content: "";
@@ -548,8 +555,7 @@ dialog::backdrop { background: #11120fe0; }
     position: relative;
     inset: auto;
     width: auto;
-    height: calc(clamp(235px, 48svh, 430px) + var(--header-offset));
-    margin-block-start: calc(-1 * var(--header-offset));
+    height: clamp(235px, 48svh, 430px);
   }
   .hero-visual::after {
     content: "";
