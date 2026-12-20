@@ -87,6 +87,25 @@ article[id], li[id] { scroll-margin-top: 24px; }
   background: var(--page-bg);
   box-shadow: inset 0 -1px var(--page-line);
 }
+.header[data-section="hero"] { box-shadow: none; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header[data-section="hero"] {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--page-bg) 86%, transparent),
+      color-mix(in srgb, var(--page-bg) 64%, transparent)
+    );
+    -webkit-backdrop-filter: blur(16px) saturate(115%);
+    backdrop-filter: blur(16px) saturate(115%);
+  }
+
+  .header[data-section="hero"] :is(.desktop-nav a, .menu-toggle) {
+    background: color-mix(in srgb, var(--panel) 76%, transparent);
+  }
+  .header[data-section="hero"] .desktop-nav a:is(:hover, :focus-visible) {
+    background: var(--page-bg);
+  }
+}
 .header[data-section="parcours"] {
   --page-bg: var(--story-bg);
   --page-text: var(--ink);
@@ -216,7 +235,8 @@ dialog::backdrop { background: #11120fe0; }
 
 .hero { display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - var(--header-offset)); }
 .hero-stage { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 550px; }
-.hero-visual { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 64%; overflow: hidden; background: var(--panel); }
+.hero-stage > .page-contours { top: calc(-1 * var(--header-offset)); }
+.hero-visual { position: absolute; z-index: -1; inset: calc(-1 * var(--header-offset)) 0 0 auto; width: 64%; overflow: hidden; background: var(--panel); }
 .hero-visual::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, var(--page-bg), transparent var(--portrait-fade)), linear-gradient(0deg, var(--page-bg), transparent 23%);
@@ -492,7 +512,13 @@ dialog::backdrop { background: #11120fe0; }
   .desktop-nav, .header-contact { display: none; }
   .menu-toggle { display: inline-grid; }
   .hero-stage { display: block; min-height: 0; }
-  .hero-visual { position: relative; width: auto; height: clamp(235px, 48svh, 430px); }
+  .hero-visual {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: calc(clamp(235px, 48svh, 430px) + var(--header-offset));
+    margin-block-start: calc(-1 * var(--header-offset));
+  }
   .hero-visual::after { background: linear-gradient(0deg, var(--page-bg) 1%, transparent 57%); }
   .hero-visual img { object-position: 50% 30%; }
   .hero-content { position: relative; margin-top: clamp(-102px, -11svh, -56px); padding: 0 0 23px; }

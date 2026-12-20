@@ -42,7 +42,7 @@ function App({ originalLayout }) {
   useLayoutEffect(() => {
     const page = root.current;
     const header = page.querySelector('.header');
-    const sections = [...page.querySelectorAll('#parcours, #projets, #competences')];
+    const sections = [...page.querySelectorAll('.hero, #parcours, #projets, #competences')];
     let frame = 0;
 
     function updateHeader() {
@@ -52,7 +52,7 @@ function App({ originalLayout }) {
         const { top, bottom } = element.getBoundingClientRect();
         return top <= edge && bottom > edge;
       });
-      header.dataset.section = section?.id ?? '';
+      header.dataset.section = section ? section.id || 'hero' : '';
     }
 
     function scheduleUpdate() {
