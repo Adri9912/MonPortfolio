@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw, X } from 'lucide-react';
 import { useArc, usePanoramaGesture } from '../components/Panorama';
 import { ProjectMedia, Technologies } from '../components/ProjectMedia';
@@ -68,17 +69,52 @@ function ProjectsRing({ panorama }) {
   const backButton = useRef(null);
   const stage = useRef(null);
 
-  function flipCard(showBack, animate = false) {
-    stage.current.dataset.reveal = String(animate);
-    setFlipped(showBack);
-    requestAnimationFrame(() => (showBack ? backButton : frontButton).current?.focus({ preventScroll: true }));
+  const rotation = useRef(null);
+
+  function cancelRotation() {
+    rotation.current?.cancel();
+    rotation.current = null;
   }
+
+  useEffect(() => cancelRotation, [index, panorama]);
+
+  function flipCard(showBack, animate = false) {
+    cancelRotation();
+    const card = stage.current.querySelector('[data-placement="front"] .ring-flip');
+    const swap = () => {
+      flushSync(() => setFlipped(showBack));
+      (showBack ? backButton : frontButton).current?.focus({ preventScroll: true });
+    };
+    if (!animate || !panorama || !card?.animate) {
+      swap();
+      return;
+    }
+
+    // The wider details panel takes over when the card is edge-on.
+    const edge = showBack ? -90 : 90;
+    const turn = angle => `perspective(1600px) rotateY(${angle}deg)`;
+    const outgoing = card.animate(
+      { transform: [getComputedStyle(card).transform, turn(edge)] },
+      { duration: 210, easing: 'ease-in', fill: 'forwards' },
+    );
+    rotation.current = outgoing;
+    outgoing.onfinish = () => {
+      outgoing.cancel();
+      swap();
+      rotation.current = card.animate(
+        { transform: [turn(-edge), turn(0)] },
+        { duration: 270, easing: 'ease-out' },
+      );
+    };
+  }
+
   const project = projects[index];
   const previous = (index + projects.length - 1) % projects.length;
   const next = (index + 1) % projects.length;
 
   useEffect(() => {
     const syncProject = () => {
+      cancelRotation();
       setFlipped(false);
       setIndex(projectFromHash());
     };
@@ -88,6 +124,7 @@ function ProjectsRing({ panorama }) {
 
   function selectProject(selected, animate = true) {
     if (selected === index) return;
+    cancelRotation();
     stage.current.dataset.instant = String(!animate);
     const hash = `#${projects[selected].id}`;
     if (location.hash !== hash) history.replaceState(history.state, '', hash);
@@ -138,8 +175,12 @@ function ProjectsRing({ panorama }) {
                   <div className="ring-face ring-face-front" inert={!isActive || showBack} aria-hidden={!isActive || showBack}>
                     <FeatureVisual project={item} onOpen={event => flipCard(true, event.detail > 0)} buttonRef={isActive ? frontButton : null} />
                   </div>
-                  <div className="ring-face ring-face-back" inert={!showBack} aria-hidden={!showBack}>
-                    <ProjectDetails project={item} onClose={() => flipCard(false)} buttonRef={isActive ? backButton : null} />
+                  <div className="ring-face ring-face-back" inert={!showBack} aria-hidden={!showBack}
+                    onClick={event => {
+                      if (event.target.closest('a, button') || window.getSelection()?.toString()) return;
+                      flipCard(false, true);
+                    }}>
+                    <ProjectDetails project={item} onClose={event => flipCard(false, event.detail > 0)} buttonRef={isActive ? backButton : null} />
                   </div>
                 </div>
                 {panorama && isNeighbor && !flipped && (

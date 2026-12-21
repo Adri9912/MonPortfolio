@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
-import { profile } from '../data/portfolio';
+import { Availability } from './Availability';
 
 const links = [
   ['Mon parcours', '#parcours'], ['Mes projets', '#projets'], ['Compétences', '#competences'],
@@ -68,7 +68,7 @@ export function Navigation({ contactPage = false, originalLayout = false }) {
           <a className="mark" href={contactPage ? './' : '#haut'}
             aria-label={contactPage ? 'Adrien Calvayrac, retour à l’accueil' : 'Retour en haut de l’accueil'}
             title={contactPage ? 'Retour à l’accueil' : 'Retour en haut'}>AC<span>.</span></a>
-          <p className="availability header-availability">{profile.availability}</p>
+          <Availability className="header-availability" />
         </div>
         <nav className="desktop-nav" aria-label="Navigation principale">
           {sectionLinks.map(([label, href]) => <a key={href} href={href}>{label}</a>)}

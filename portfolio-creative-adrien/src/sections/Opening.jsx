@@ -1,3 +1,4 @@
+import { Availability } from '../components/Availability';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowDownRight, ChevronDown } from 'lucide-react';
 import { ChapterControls, useArc, usePanoramaGesture, wrapCard } from '../components/Panorama';
@@ -39,7 +40,7 @@ export function Hero({ originalLayout }) {
           </h1>
           <div className="hero-support">
             <p className="hero-role">Développement Web<br />&amp; Gestion de Projet Digital</p>
-            <p className="availability hero-mobile-availability">{profile.availability}</p>
+            <Availability className="hero-mobile-availability" />
             <p className="hero-description">Étudiant à Epitech Lyon, je développe des applications web et m’appuie sur mon expérience en management de projet.</p>
             {originalLayout ? (
               <a className="button button-accent" href="#projets">Explorer mes projets <ArrowDownRight aria-hidden="true" /></a>
@@ -60,7 +61,7 @@ export function Hero({ originalLayout }) {
       </div>
       <div className="hero-footer-band">
         <div className="hero-footer wrap">
-          <p className="availability hero-availability">{profile.availability}</p>
+          <Availability className="hero-availability" />
           <span>{profile.location}</span>
           <a href="#parcours">Défiler <ArrowDown size={16} aria-hidden="true" /></a>
         </div>

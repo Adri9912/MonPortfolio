@@ -5,7 +5,7 @@
   .story-index { grid-template-columns: none; gap: 0; max-width: 330px; margin-top: 38px; }
   .story-chapters { display: block; }
   .chapter { display: flex; flex-direction: column; justify-content: center; min-height: clamp(270px, 48vh, 530px); border-top: 1px solid var(--light-line); padding-block: 34px; }
-  .chapter-name { margin-bottom: 24px; color: var(--teal-text); }
+  .chapter-name { margin-bottom: 24px; color: var(--orange-dark); }
   .chapter h3 { font-size: clamp(2.6rem, 6.7vw, 7rem); line-height: .82; text-wrap: wrap; }
   .chapter:nth-child(2) h3 { color: var(--teal-text); }
 

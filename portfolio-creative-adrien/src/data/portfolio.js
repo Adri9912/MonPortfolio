@@ -2,7 +2,7 @@ export const profile = {
   firstName: 'Adrien',
   lastName: 'Calvayrac',
   location: 'Lyon, France',
-  availability: 'Recherche une alternance à partir de janvier 2027',
+  availabilityDate: 'janvier 2027',
   email: 'adri.calvay@gmail.com',
   cv: './documents/CV_Adrien_Gestion_Projet_Digital_Marketing.pdf',
   contactForm: 'https://formspree.io/f/maeewdjg',

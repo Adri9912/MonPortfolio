@@ -15,7 +15,7 @@ export function ContactPage({ originalLayout }) {
           <div className="contact-page-grid">
             <section aria-labelledby="contact-details-title">
               <h2 id="contact-details-title">Mes coordonnées</h2>
-              <p className="contact-intro">Je recherche une alternance à partir de janvier 2027 en développement web et gestion de projet digital.</p>
+              <p className="contact-intro">Je recherche une alternance à partir de <strong>{profile.availabilityDate}</strong> en développement web et gestion de projet digital.</p>
               <ul className="contact-details">
                 <li><a href={`mailto:${profile.email}`}><Mail aria-hidden="true" /><span>{profile.email}</span></a></li>
                 <li><a href={profile.github}><img src="./assets/github.svg" alt="" width="20" height="20" /><span>GitHub</span><ArrowUpRight aria-hidden="true" /></a></li>

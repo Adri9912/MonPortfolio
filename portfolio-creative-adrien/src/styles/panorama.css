@@ -17,7 +17,6 @@
 
   .story:has(.arc-stage) .story-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); }
   .story:has(.arc-stage) .story-index { grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr)); max-width: none; margin: 0; }
-  .story:has(.arc-stage) .story-index .is-current { color: var(--teal-text); box-shadow: inset 0 2px currentColor; }
   .story .story-chapters.arc-stage {
     display: grid;
     grid-template: auto / minmax(0, 1fr);
@@ -107,25 +106,6 @@
       transition: transform 280ms var(--out), opacity 200ms var(--out);
     }
     .arc-stage[data-instant="true"] > :is(.chapter, .ring-slide) { transition: none; }
-
-    /* Reveal the capture first. Keyboard and flat-gallery navigation stay instant. */
-    .arc-stage .ring-flip[data-flipped="false"] {
-      .ring-face-back { opacity: 0; transform: rotateY(-12deg) scale(.97); }
-      .ring-back-preview { clip-path: inset(0 100% 0 0 round 8px); }
-      .ring-back-heading, .ring-back-content { opacity: 0; transform: translateY(8px); }
-    }
-    .arc-stage[data-reveal="true"] .ring-flip[data-flipped="true"] {
-      .ring-face-back { transition: opacity 160ms var(--out), transform 250ms var(--out); }
-      .ring-back-preview {
-        clip-path: inset(0 round 8px);
-        transition: clip-path 250ms var(--out);
-      }
-      .ring-back-heading, .ring-back-content {
-        transition: opacity 180ms var(--out), transform 200ms var(--out);
-      }
-      .ring-back-heading { transition-delay: 40ms; }
-      .ring-back-content { transition-delay: 80ms; }
-    }
   }
 
   .work .ring-back-return {
