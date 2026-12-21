@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
-import { ProjectMedia, Technologies } from '../components/ProjectMedia';
+import { ProjectFacts, ProjectMedia, Technologies } from '../components/ProjectMedia';
 import { projects } from '../data/portfolio';
 import './project-previews.css';
 
@@ -25,11 +25,7 @@ function ProjectInformation({ project }) {
           {project.url && <a className="text-link" href={project.url}>Voir le projet <ArrowUpRight aria-hidden="true" /></a>}
           {project.source && <a className="text-link" href={project.source}>{project.url ? 'Voir le code' : 'Voir sur GitHub'} <ArrowUpRight aria-hidden="true" /></a>}
         </div>
-        <dl className="feature-facts">
-          <div><dt>Mon rôle</dt><dd>{project.role}</dd></div>
-          <div><dt>Réalisé</dt><dd>{project.shipped}</dd></div>
-          {project.refresh && <div><dt>Actualisation</dt><dd>{project.refresh}</dd></div>}
-        </dl>
+        <ProjectFacts project={project} />
       </div>
     </div>
   );

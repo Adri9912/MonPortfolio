@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw, X } from 'lucide-react';
 import { useArc, usePanoramaGesture } from '../components/Panorama';
-import { ProjectMedia, Technologies } from '../components/ProjectMedia';
+import { ProjectFacts, ProjectMedia, Technologies } from '../components/ProjectMedia';
 import { OriginalProjects } from './OriginalSections';
 import { gallery, projects } from '../data/portfolio';
 
@@ -35,7 +35,6 @@ function ProjectDetails({ project, onClose, buttonRef }) {
         <h3 className="ring-back-heading">{project.name}</h3>
       </div>
       <div className="ring-back-content" tabIndex={0} role="group" aria-label="Détails du projet">
-        <p>{project.description}</p>
         <div className="feature-copy">
           <div>
             <Technologies items={project.tech} />
@@ -46,11 +45,7 @@ function ProjectDetails({ project, onClose, buttonRef }) {
               {project.url && project.source && <a className="text-link" href={project.source} target="_blank" rel="noopener">Voir le code <ArrowUpRight aria-hidden="true" /></a>}
             </div>
           </div>
-          <dl className="feature-facts">
-            <div><dt>Mon rôle</dt><dd>{project.role}</dd></div>
-            <div><dt>Réalisé</dt><dd>{project.shipped}</dd></div>
-            {project.refresh && <div><dt>Actualisation</dt><dd>{project.refresh}</dd></div>}
-          </dl>
+          <ProjectFacts project={project} />
         </div>
       </div>
     </>
@@ -237,7 +232,7 @@ function GalleryEntry({ project }) {
         <p className="meta">{project.type}</p>
         <p>{project.description}</p>
         <Technologies items={project.tech} />
-        {project.role && <p>{project.role}</p>}
+        <ProjectFacts project={project} />
         {project.url && <a className="button" href={project.url} target="_blank" rel="noopener">Voir le projet <ArrowUpRight aria-hidden="true" /></a>}
       </dialog>
     </>

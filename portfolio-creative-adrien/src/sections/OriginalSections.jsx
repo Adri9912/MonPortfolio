@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { ProjectMedia, Technologies } from '../components/ProjectMedia';
+import { ProjectFacts, ProjectMedia, Technologies } from '../components/ProjectMedia';
 import { chapters, projects, skills } from '../data/portfolio';
 
 export function OriginalStory() {
@@ -69,22 +69,11 @@ function FeaturedProject({ project }) {
             {project.url && project.source && <a className="text-link" href={project.source} target="_blank" rel="noopener">Voir le code <ArrowUpRight aria-hidden="true" /></a>}
           </div>
         </div>
-        <dl className="feature-facts">
-          <div><dt>Mon rôle</dt><dd>{project.role}</dd></div>
-          <div><dt>Réalisé</dt><dd>{project.shipped}</dd></div>
-          {project.refresh && <div><dt>Actualisation</dt><dd>{project.refresh}</dd></div>}
-        </dl>
+        <ProjectFacts project={project} />
       </div>
     </article>
   );
 }
-
-const descriptions = [
-  'Les matchs, résultats et classements de Ligue 1 au même endroit.',
-  'Un carnet de musculation pour suivre ses séances et sa progression.',
-  'Un configurateur pour préparer un PC selon son budget ou améliorer sa configuration actuelle.',
-  'Une plateforme de recrutement, de la publication d’une offre à la candidature.',
-];
 
 export function OriginalProjects() {
   return (
@@ -96,7 +85,7 @@ export function OriginalProjects() {
             {projects.map(project => <a key={project.id} href={`#${project.id}`}>{project.name}</a>)}
           </nav>
           <div className="feature-list">
-            {projects.map((project, index) => <FeaturedProject key={project.id} project={{ ...project, description: descriptions[index] }} />)}
+            {projects.map(project => <FeaturedProject key={project.id} project={project} />)}
           </div>
         </div>
       </section>

@@ -11,3 +11,13 @@ export function ProjectMedia({ project, sizes = '(min-width: 1600px) 1440px, 92v
 export function Technologies({ items }) {
   return <ul className="tech" aria-label="Technologies">{items.map(item => <li key={item}>{item}</li>)}</ul>;
 }
+
+export function ProjectFacts({ project }) {
+  return (
+    <dl className="feature-facts">
+      <div><dt>{project.needLabel ?? 'Le besoin'}</dt><dd>{project.need}</dd></div>
+      <div><dt>{project.roleLabel ?? 'Mon rôle'}</dt><dd>{project.role}</dd></div>
+      <div><dt>La solution</dt><dd>{project.shipped}</dd></div>
+    </dl>
+  );
+}

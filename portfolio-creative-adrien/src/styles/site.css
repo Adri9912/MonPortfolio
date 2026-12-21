@@ -446,7 +446,11 @@ dialog::backdrop { background: #11120fe0; }
 .project-cta { min-height: 52px; padding: 10px 17px; border-radius: 8px; font-size: .95rem; }
 .feature-facts div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--page-line); font-size: .89rem; line-height: 1.65; }
 .feature-facts dt { color: var(--page-accent); font-weight: 600; }
-.feature-facts dd { color: var(--page-muted); }
+.feature-facts dd { color: var(--page-text); line-height: 1.5; }
+.project-dialog .feature-facts { margin-top: 20px; }
+@media (max-width: 680px) {
+  .feature-facts div { grid-template-columns: 1fr; gap: 4px; padding-block: 14px; }
+}
 
 .gallery { padding-block: var(--space); background: linear-gradient(140deg, var(--editorial-bg), var(--story-gradient)); color: var(--ink); }
 .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: clamp(18px, 4vw, 56px); margin-top: 42px; }
@@ -834,7 +838,7 @@ dialog::backdrop { background: #11120fe0; }
 }
 .ring-back-return:focus-visible { outline-offset: -5px; }
 .ring-face-back .link-row a { position: relative; z-index: 2; }
-.ring-face-back .feature-copy { gap: clamp(16px, 3vw, 32px); }
+.ring-face-back .feature-copy { padding-top: 0; gap: clamp(16px, 3vw, 32px); }
 @media (min-width: 760px) {
   .ring-slide[data-placement="front"]:has(.ring-flip[data-flipped="true"]) { width: min(94%, 1180px); }
   .ring-flip[data-flipped="true"] .ring-face-front { width: min(77%, max(370px, calc((100svh - 575px) * 1.72))); justify-self: center; }
