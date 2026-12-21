@@ -87,22 +87,31 @@ export function usePortfolioMotion(root, originalLayout) {
 
     media.add('(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
       const [stage] = select('.hero-stage');
+      const [light] = select('.hero-light');
       const [name] = select('.hero h1');
       const [camera] = select('[data-hero-camera]');
       const moveName = gsap.quickTo(name, 'x', { duration: 0.35, ease: 'power3.out' });
       const movePortrait = gsap.quickTo(camera, 'x', { duration: 0.5, ease: 'power3.out' });
 
+      const lightX = gsap.quickTo(light, 'x', { duration: 0.5, ease: 'power3.out' });
+      const lightY = gsap.quickTo(light, 'y', { duration: 0.5, ease: 'power3.out' });
+
       function followPointer(event) {
         if (event.pointerType !== 'mouse') return;
-        const { left, width } = stage.getBoundingClientRect();
+        const { left, top, width, height } = stage.getBoundingClientRect();
         const position = (event.clientX - left) / width - 0.5;
         moveName(position * -10);
         movePortrait(position * 18);
+        // Keep the light close to the silhouette, even on ultrawide screens.
+        lightX(position * Math.min(width, 1600) * 0.2);
+        lightY((event.clientY - top - height / 2) * 0.42);
       }
 
       function resetPosition() {
         moveName(0);
         movePortrait(0);
+        lightX(0);
+        lightY(0);
       }
 
       stage.addEventListener('pointermove', followPointer);

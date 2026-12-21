@@ -91,14 +91,15 @@ article[id], li[id] { scroll-margin-top: 24px; }
   box-shadow: none;
   background: linear-gradient(to bottom, color-mix(in srgb, var(--page-bg) 35%, transparent), transparent);
 }
-.header[data-section="hero"] :is(.desktop-nav a, .menu-toggle, .theme-toggle) {
-  background: color-mix(in srgb, var(--panel) 82%, transparent);
-  border-radius: 8px;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-.header[data-section="hero"] .desktop-nav a:is(:hover, :focus-visible) {
-  background: var(--page-bg);
+.header :is(.desktop-nav a, .menu-toggle, .theme-toggle) {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--page-line);
+  border-radius: 9px;
+  background: linear-gradient(155deg, #ffffff1a, transparent 62%), color-mix(in srgb, var(--panel) 62%, transparent);
+  box-shadow: inset 0 1px #ffffff26, 0 3px 10px #0000000d;
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
 }
 .header[data-section="parcours"] {
   --page-bg: var(--story-bg);
@@ -147,7 +148,7 @@ article[id], li[id] { scroll-margin-top: 24px; }
   content: ''; position: absolute; inset: auto 12px 4px; height: 1px;
   background: var(--page-accent); transform: scaleX(0); transition: transform 220ms var(--out);
 }
-.desktop-nav a:focus-visible { background: var(--page-bg); color: var(--page-accent); }
+.desktop-nav a:focus-visible { color: var(--page-accent); border-color: currentColor; }
 .desktop-nav a:focus-visible::after { transform: scaleX(1); }
 .header-contact { gap: 10px; background: var(--accent); color: var(--ink); border-color: var(--accent); }
 .header-contact svg { transition: transform 200ms var(--out); }
@@ -158,9 +159,8 @@ article[id], li[id] { scroll-margin-top: 24px; }
   display: inline-grid; place-items: center; width: 48px; height: 48px;
   padding: 0; border: 1px solid currentColor; background: transparent;
 }
-.menu-toggle { border-color: var(--page-line); border-radius: 7px; background: var(--panel); }
 .menu-toggle { display: none; }
-.theme-toggle { width: 44px; height: 44px; border: 0; color: var(--page-text); }
+.theme-toggle { width: 44px; height: 44px; color: var(--page-text); }
 dialog { max-width: calc(100% - 32px); border: 1px solid var(--page-line); background: var(--panel); color: var(--page-text); }
 dialog::backdrop { background: #11120fe0; }
 .menu { position: fixed; inset: 0 0 auto auto; width: min(100%, 440px); max-width: 100%; max-height: 100dvh; margin: 0; padding: 22px var(--edge) 28px; }
@@ -246,6 +246,16 @@ dialog::backdrop { background: #11120fe0; }
   background: linear-gradient(90deg, var(--page-accent) 32%, var(--teal-text) 65%);
   opacity: .38;
 }
+.hero-light {
+  position: absolute;
+  z-index: -1;
+  left: calc(50% - min(13%, 208px));
+  top: 15%;
+  width: min(60%, 960px);
+  height: 94%;
+  background: radial-gradient(ellipse closest-side, #b0fff193, #56d8c546 45%, transparent);
+}
+[data-color-mode="day"] .hero-light { opacity: .7; }
 .hero-visual {
   position: absolute;
   z-index: -1;
@@ -488,9 +498,9 @@ dialog::backdrop { background: #11120fe0; }
 .contact .page-signature span { color: var(--teal-text); }
 
 @media (hover: hover) and (pointer: fine) {
-  .desktop-nav a:hover { background: var(--page-bg); color: var(--page-accent); }
+  .desktop-nav a:hover { background-color: var(--panel); color: var(--page-accent); border-color: currentColor; }
   .desktop-nav a:hover::after { transform: scaleX(1); }
-  .header-contact:hover { background: var(--page-text); border-color: var(--page-text); color: var(--page-bg); }
+  .header-contact:hover { background: #79e4d3; border-color: #79e4d3; }
   .menu-toggle:hover, .theme-toggle:hover { color: var(--page-accent); }
   .header-contact:hover svg, .contact-actions .button:hover svg { transform: translate(2px, -2px); }
   .menu nav a:hover { color: var(--page-accent); }
@@ -508,7 +518,19 @@ dialog::backdrop { background: #11120fe0; }
     transition: transform 180ms var(--out), background-color 180ms, color 180ms;
   }
   .header :is(.desktop-nav a, .header-contact, .icon-button, .header-brand .mark):hover {
-    transform: translateY(-2px) scale(1.05);
+    transform: translateY(-2px) scale(1.025);
+  }
+  .header :is(.desktop-nav a, .menu-toggle, .theme-toggle)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 25%, #ffffff30 50%, transparent 75%);
+    transform: translateX(-100%);
+  }
+  .header :is(.desktop-nav a, .menu-toggle, .theme-toggle):hover::before {
+    transform: translateX(100%);
+    transition: transform 280ms ease;
   }
   .header :is(.desktop-nav a, .header-contact, .icon-button, .header-brand .mark):active {
     transform: scale(.98);
@@ -538,24 +560,43 @@ dialog::backdrop { background: #11120fe0; }
   .hero-stage { min-height: 530px; }
 }
 
+@media (width > 680px) and (orientation: portrait) {
+  .hero-visual {
+    top: auto;
+    height: min(100% - 22px, 84vw);
+    mask-image: linear-gradient(90deg, transparent, #000 15%);
+  }
+}
+
 @media (max-width: 680px) {
   :root { --header-height: 64px; }
   .header-row { grid-template-columns: 1fr auto; }
   .desktop-nav, .header-contact { display: none; }
   .menu-toggle { display: inline-grid; }
-  .hero-stage { display: block; min-height: 0; }
+  .hero-stage { --photo-height: clamp(235px, 48svh, 430px); display: block; min-height: 0; }
   .hero-stage::before {
     background: var(--portrait-bg);
-    height: calc(clamp(235px, 48svh, 430px) + var(--header-offset));
+    height: calc(var(--photo-height) + var(--header-offset));
   }
-  .hero-stage > .page-contours::before { background: var(--teal-text); }
+  .hero-stage > .page-contours::before {
+    background: radial-gradient(ellipse 60vw calc(var(--photo-height) * .55) at 50% calc(5% + var(--header-offset) + var(--photo-height) * .4),
+      transparent 22%, var(--teal-text));
+    opacity: .24;
+  }
+  .hero-light {
+    left: -21%;
+    top: var(--header-offset);
+    width: 114%;
+    height: var(--photo-height);
+    opacity: .55;
+  }
   .header[data-section="hero"] .mark { color: var(--ink); }
   .header[data-section="hero"] .mark span { color: var(--teal-text); }
   .hero-visual {
     position: relative;
     inset: auto;
     width: auto;
-    height: clamp(235px, 48svh, 430px);
+    height: var(--photo-height);
   }
   .hero-visual::after {
     content: "";
@@ -726,18 +767,17 @@ dialog::backdrop { background: #11120fe0; }
   perspective: 1200px;
 }
 .ring-face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; }
-.ring-face-front { align-self: start; transform: rotateY(0deg) scale(1); }
+.ring-face-front { align-self: start; }
 .ring-face-back {
   position: absolute;
   inset: 0;
-  transform: rotateY(-180deg) scale(.96);
+  visibility: hidden;
   padding: clamp(16px, 3vw, 42px);
   border: 1px solid var(--page-line);
   border-radius: 14px;
   background: var(--panel);
 }
-.ring-flip[data-flipped="true"] .ring-face-front { transform: rotateY(180deg) scale(1.05); }
-.ring-flip[data-flipped="true"] .ring-face-back { position: relative; transform: rotateY(0deg) scale(1.025); }
+.ring-flip[data-flipped="true"] .ring-face-back { position: relative; visibility: visible; }
 .ring-back-heading { margin-bottom: 10px; font: 800 clamp(2rem, 3.5vw, 4rem)/1.05 var(--display); text-transform: uppercase; }
 .ring-back-return {
   position: absolute;
@@ -805,7 +845,6 @@ dialog::backdrop { background: #11120fe0; }
   .ring-slide {
     transition: transform 620ms var(--out), opacity 520ms var(--out);
   }
-  .ring-face { transition: transform 500ms cubic-bezier(.77, 0, .175, 1); }
 }
 @media (max-width: 759px) {
   .project-ring .ring-stage { overflow: clip; overflow-clip-margin: 6px; }
@@ -869,9 +908,6 @@ dialog::backdrop { background: #11120fe0; }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .project-ring .ring-stage { transition: clip-path 620ms var(--out); }
   .ring-caption { transition: opacity 240ms var(--out), visibility 240ms allow-discrete; }
-}
-@media (max-width: 759px), (prefers-reduced-motion: reduce) {
-  .ring-flip[data-flipped="true"] .ring-face-back { transform: rotateY(0deg); }
 }
 
 @property --opening-radius {

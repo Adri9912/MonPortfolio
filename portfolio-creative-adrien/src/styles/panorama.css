@@ -96,9 +96,6 @@
   .story .flat-story .chapter-panel { transform: none; opacity: 1; }
   .work .flat-ring .ring-slide { transform: none; }
   .work .flat-ring .ring-slide:not([data-placement="front"]) { visibility: hidden; }
-  .work .flat-ring .ring-face { transition: none; }
-  .work .flat-ring .ring-face-back { transform: none; }
-  .work .flat-ring .ring-flip[data-flipped="false"] .ring-face-back { visibility: hidden; }
 
   @media (hover: hover) and (pointer: fine) {
     .story .arc-stage .chapter:has(.ring-select:hover),
@@ -110,6 +107,25 @@
       transition: transform 280ms var(--out), opacity 200ms var(--out);
     }
     .arc-stage[data-instant="true"] > :is(.chapter, .ring-slide) { transition: none; }
+
+    /* Reveal the capture first. Keyboard and flat-gallery navigation stay instant. */
+    .arc-stage .ring-flip[data-flipped="false"] {
+      .ring-face-back { opacity: 0; transform: rotateY(-12deg) scale(.97); }
+      .ring-back-preview { clip-path: inset(0 100% 0 0 round 8px); }
+      .ring-back-heading, .ring-back-content { opacity: 0; transform: translateY(8px); }
+    }
+    .arc-stage[data-reveal="true"] .ring-flip[data-flipped="true"] {
+      .ring-face-back { transition: opacity 160ms var(--out), transform 250ms var(--out); }
+      .ring-back-preview {
+        clip-path: inset(0 round 8px);
+        transition: clip-path 250ms var(--out);
+      }
+      .ring-back-heading, .ring-back-content {
+        transition: opacity 180ms var(--out), transform 200ms var(--out);
+      }
+      .ring-back-heading { transition-delay: 40ms; }
+      .ring-back-content { transition-delay: 80ms; }
+    }
   }
 
   .work .ring-back-return {
@@ -195,7 +211,6 @@
   .work .arc-stage .ring-flip[data-flipped="true"] .ring-face-back {
     display: flex;
     flex-direction: column;
-    transform: none;
     padding: clamp(14px, 2.5svh, 26px);
   }
   .work .arc-stage .ring-back-content {

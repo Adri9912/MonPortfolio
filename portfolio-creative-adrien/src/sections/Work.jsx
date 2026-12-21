@@ -68,7 +68,8 @@ function ProjectsRing({ panorama }) {
   const backButton = useRef(null);
   const stage = useRef(null);
 
-  function flipCard(showBack) {
+  function flipCard(showBack, animate = false) {
+    stage.current.dataset.reveal = String(animate);
     setFlipped(showBack);
     requestAnimationFrame(() => (showBack ? backButton : frontButton).current?.focus({ preventScroll: true }));
   }
@@ -135,7 +136,7 @@ function ProjectsRing({ panorama }) {
               <div key={item.id} className="ring-slide" data-placement={placement} data-theme={item.theme}>
                 <div className="ring-flip" data-flipped={showBack}>
                   <div className="ring-face ring-face-front" inert={!isActive || showBack} aria-hidden={!isActive || showBack}>
-                    <FeatureVisual project={item} onOpen={() => flipCard(true)} buttonRef={isActive ? frontButton : null} />
+                    <FeatureVisual project={item} onOpen={event => flipCard(true, event.detail > 0)} buttonRef={isActive ? frontButton : null} />
                   </div>
                   <div className="ring-face ring-face-back" inert={!showBack} aria-hidden={!showBack}>
                     <ProjectDetails project={item} onClose={() => flipCard(false)} buttonRef={isActive ? backButton : null} />
@@ -162,7 +163,7 @@ function ProjectsRing({ panorama }) {
           <button type="button" className="icon-button ring-arrow" onClick={event => selectProject(next, event.detail !== 0)} aria-label="Projet suivant"><ArrowRight aria-hidden="true" /></button>
         </div>
         {!flipped && (
-          <button type="button" className="ring-details-toggle" onClick={() => flipCard(true)}>
+          <button type="button" className="ring-details-toggle" onClick={event => flipCard(true, event.detail > 0)}>
             Voir la fiche du projet <RotateCcw size={16} aria-hidden="true" />
           </button>
         )}

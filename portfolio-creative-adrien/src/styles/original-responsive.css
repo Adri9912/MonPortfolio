@@ -27,6 +27,14 @@
   @media (width > 680px) {
     [data-theme="board"] .project-screen { width: 75%; }
   }
+  @media (width > 680px) and (orientation: portrait) {
+    .skills {
+      min-block-size: calc(100svh - var(--header-offset));
+      display: grid;
+      align-content: center;
+    }
+    .skill-row:not([hidden]) { padding-block: 5svh; }
+  }
   @media (max-width: 680px) {
     .story-grid { grid-template-columns: 1fr; gap: 33px; }
     .story-index { max-width: none; margin-top: 22px; }

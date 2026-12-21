@@ -22,7 +22,9 @@ export function Hero({ originalLayout }) {
             </filter>
           </defs>
         </svg>
-        <div className="page-contours" aria-hidden="true" />
+        <div className="page-contours" aria-hidden="true">
+          <div className="hero-light" />
+        </div>
         <div className="hero-visual" data-opening-image>
           <div className="hero-camera" data-hero-camera>
             <img src="./assets/adrien-768.webp" srcSet="./assets/adrien-768.webp 768w, ./assets/adrien-1254.webp 1254w"
