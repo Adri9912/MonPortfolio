@@ -13,8 +13,8 @@
   .work .display, .gallery .display { font-size: clamp(3.8rem, 9vw, 9rem); }
   .work .display { margin-bottom: clamp(20px, 3.5vw, 46px); }
   .feature + .feature { margin-top: clamp(72px, 13vw, 186px); }
-  .feature-visual:has(.device) .project-screen { width: 72%; margin-right: 14%; }
-  [data-theme="board"] .project-screen { margin-left: 6%; }
+  .feature-visual:has(.device) .project-screen { width: 82%; margin-right: 9%; }
+  [data-theme="board"] .project-screen { margin-left: 4%; }
   .feature-visual::after { display: none; }
 
   .skill-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
@@ -25,7 +25,7 @@
   .skill-row li { padding: 0; border: 0; background: none; font-size: inherit; }
 
   @media (width > 680px) {
-    [data-theme="board"] .project-screen { width: 75%; }
+    [data-theme="board"] .project-screen { width: 82%; }
   }
   @media (width > 680px) and (orientation: portrait) {
     .skills {
