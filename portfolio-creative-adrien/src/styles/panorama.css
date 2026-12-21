@@ -150,7 +150,7 @@
   }
   #projets:has(.arc-stage) .display { margin-bottom: clamp(8px, 1.7svh, 16px); }
   #projets:has(.arc-stage) .project-index { margin-bottom: clamp(4px, 1.3svh, 14px); }
-  .work .arc-stage .ring-slide { width: min(84%, 57svh, max(165px, calc((var(--section-screen) - 380px) * 1.65)), 900px); }
+  .work .arc-stage .ring-slide { width: min(84%, 68svh, max(180px, calc((var(--section-screen) - 340px) * 1.65)), 900px); }
   .work .arc-stage .feature-visual { min-height: 0; }
   .work .arc-stage + .ring-caption {
     margin-top: clamp(8px, 1.8svh, 18px);
