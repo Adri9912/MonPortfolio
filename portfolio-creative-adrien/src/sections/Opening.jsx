@@ -37,7 +37,7 @@ export function Hero({ originalLayout }) {
             <span className="mask"><span data-opening-line>{profile.firstName}</span></span>{' '}
             <span className="mask"><span data-opening-line>{profile.lastName}<span className="hero-period">.</span></span></span>
           </h1>
-          <div className="hero-support" data-opening-support>
+          <div className="hero-support">
             <p className="hero-role">Développement Web<br />&amp; Gestion de Projet Digital</p>
             <p className="availability hero-mobile-availability">{profile.availability}</p>
             <p className="hero-description">Étudiant à Epitech Lyon, je développe des applications web et m’appuie sur mon expérience en management de projet.</p>

@@ -6,10 +6,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function usePortfolioMotion(root, originalLayout) {
   useLayoutEffect(() => {
-    if (originalLayout || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
     if ((location.hash && location.hash !== '#haut') || window.scrollY > 24) return;
 
-    const sessionKey = 'portfolio-aperture-played';
+    const sessionKey = 'portfolio-intro-played';
     try {
       if (sessionStorage.getItem(sessionKey)) return;
     } catch {
@@ -26,13 +26,13 @@ export function usePortfolioMotion(root, originalLayout) {
         // The intro can still finish when storage is disabled.
       }
     };
-    const timeout = window.setTimeout(endIntro, 1950);
+    const timeout = window.setTimeout(endIntro, 550);
 
     return () => {
       window.clearTimeout(timeout);
       page.classList.remove('play-opening');
     };
-  }, [root, originalLayout]);
+  }, [root]);
 
   useLayoutEffect(() => {
     const select = gsap.utils.selector(root);
@@ -40,26 +40,6 @@ export function usePortfolioMotion(root, originalLayout) {
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const replay = { start: 'top bottom', end: 'bottom top', toggleActions: 'restart reset restart reset' };
-      if (originalLayout) {
-        const [hero] = select('.hero');
-        const [firstName, lastName] = select('[data-opening-line]');
-        const opening = gsap.timeline({
-          defaults: { ease: 'power3.out' },
-          scrollTrigger: { ...replay, trigger: hero },
-        });
-
-        opening
-          .from(select('[data-opening-image]'), {
-            clipPath: 'inset(0 0 100% 0)', duration: 0.88,
-          }, 0)
-          .from(firstName, { yPercent: 105, duration: 0.68 }, 0.06)
-          .from(lastName, { yPercent: 105, duration: 0.73 }, 0.19)
-          .from(select('[data-opening-support]'), {
-            y: 12, opacity: 0, duration: 0.45,
-          }, 0.36);
-        opening.timeScale(0.85);
-      }
-
       for (const title of select('[data-scroll-title]')) {
         gsap.from(title, {
           yPercent: 90, duration: 0.75, ease: 'power3.out',
