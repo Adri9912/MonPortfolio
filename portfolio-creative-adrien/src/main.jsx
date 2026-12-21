@@ -1,7 +1,5 @@
 import { StrictMode, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/barlow-condensed/latin-700.css';
-import '@fontsource/barlow-condensed/latin-800.css';
 import { Navigation } from './components/Navigation';
 import { Hero, Story } from './sections/Opening';
 import { OriginalStory, OriginalSkills } from './sections/OriginalSections';

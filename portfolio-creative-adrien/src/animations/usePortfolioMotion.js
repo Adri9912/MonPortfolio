@@ -55,7 +55,12 @@ export function usePortfolioMotion(root, originalLayout) {
       if (!cancelled) page.classList.add('is-ready');
     };
     const deadline = window.setTimeout(reveal, 550);
-    Promise.allSettled([portrait.decode(), document.fonts.ready]).then(() => {
+    Promise.allSettled([
+      portrait.decode(),
+      document.fonts.load('800 1em "Barlow Condensed"'),
+      document.fonts.load('700 1em "Barlow Condensed"'),
+      document.fonts.load('400 1em Manrope'),
+    ]).then(() => {
       window.clearTimeout(deadline);
       reveal();
     });
