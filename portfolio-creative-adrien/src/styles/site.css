@@ -345,7 +345,7 @@ dialog::backdrop { background: #11120fe0; }
     display: flex; flex-direction: column; justify-content: center;
     min-height: clamp(280px, 42svh, 460px);
     transform: rotateY(0deg) scale(1);
-    transition: transform 320ms var(--out), opacity 380ms ease-in-out;
+    transition: transform 320ms var(--out), opacity 380ms ease-in-out, scale 260ms var(--out);
   }
   .chapter[data-position="previous"] .chapter-panel { transform: rotateY(18deg) scale(.96); opacity: .42; }
   .chapter[data-position="next"] .chapter-panel { transform: rotateY(-18deg) scale(.96); opacity: .42; }
@@ -384,7 +384,7 @@ dialog::backdrop { background: #11120fe0; }
   background: radial-gradient(ellipse at 70% 77%, #19423e, #101e20 65%, #0e181b);
 }
 .project-screen { width: 71%; position: relative; z-index: 1; border-radius: 8px; overflow: hidden; }
-.project-screen img { transition: transform 200ms var(--out); aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.project-screen img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .feature-visual:has(.device) { aspect-ratio: 1.72; }
 .feature-visual:has(.device) .project-screen {
   width: 80%; margin-right: 10%;
@@ -416,9 +416,6 @@ dialog::backdrop { background: #11120fe0; }
 .feature-visual:focus-visible::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .feature-visual:hover::after { opacity: 1; }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .feature-visual:hover .project-screen img { transform: scale(1.03); }
 }
 .feature-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8%; padding-top: 27px; }
 .feature-lead { max-width: 32ch; font-size: clamp(1.24rem, 2.3vw, 2rem); line-height: 1.25; }
@@ -545,6 +542,28 @@ dialog::backdrop { background: #11120fe0; }
 
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero-camera { width: calc(100% + 24px); margin-inline-start: -12px; }
+
+  :is(.story-grid, .work > .wrap, .skills > .wrap) {
+    transition: scale 320ms var(--out);
+  }
+  .story:hover .story-grid, :is(.work, .skills):hover > .wrap {
+    scale: 1.008;
+  }
+
+  /* Keep the zoom independent of the carousel’s 3D positioning. */
+  .ring-face-front, .ring-back-preview img, .skill-row > * {
+    transition: scale 260ms var(--out);
+  }
+  .chapter:hover .chapter-panel,
+  .ring-slide:hover .ring-flip[data-flipped="false"] .ring-face-front,
+  .skill-row:hover > * {
+    scale: 1.018;
+  }
+  .skill-row > * { transform-origin: left center; }
+  .ring-back-preview:hover img { scale: 1.035; }
+  :is(.hero-explore, .contact-actions) .button:hover {
+    transform: translateY(-2px) scale(1.035);
+  }
 }
 
 @media (min-width: 1200px) {
