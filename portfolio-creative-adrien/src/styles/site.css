@@ -932,14 +932,15 @@ dialog::backdrop { background: #11120fe0; }
     animation: portrait-in 480ms var(--out);
   }
   .play-opening [data-opening-line] {
+    transform-origin: left center;
     animation: name-in 420ms var(--out) backwards;
   }
   .play-opening .mask + .mask [data-opening-line] { animation-delay: 60ms; }
 
   @keyframes name-in {
-    from { transform: translateY(65%); opacity: .4; }
+    from { transform: scale(.98); opacity: .55; }
   }
   @keyframes portrait-in {
-    from { transform: translateY(12px); opacity: .65; }
+    from { opacity: .65; }
   }
 }
