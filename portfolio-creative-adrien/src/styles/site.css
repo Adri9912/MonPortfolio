@@ -928,19 +928,18 @@ dialog::backdrop { background: #11120fe0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .play-opening [data-opening-image] {
-    animation: portrait-in 480ms var(--out);
+  .play-opening::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--page-accent) 2px, var(--page-gradient) 2px, var(--page-bg) 10%);
   }
-  .play-opening [data-opening-line] {
-    transform-origin: left center;
-    animation: name-in 420ms var(--out) backwards;
+  .play-opening.is-ready::after {
+    animation: reveal-page 850ms cubic-bezier(.65, 0, .2, 1) forwards;
   }
-  .play-opening .mask + .mask [data-opening-line] { animation-delay: 60ms; }
-
-  @keyframes name-in {
-    from { transform: scale(.98); opacity: .55; }
-  }
-  @keyframes portrait-in {
-    from { opacity: .65; }
+  @keyframes reveal-page {
+    to { transform: translateX(100%); }
   }
 }

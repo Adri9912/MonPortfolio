@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#151613">
     <meta name="description" content="Adrien Calvayrac, développeur web en formation à Epitech Lyon. Parcours, projets et contact.">
+    <style>html:not([data-color-mode]) { background: #151613; }</style>
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-color-mode') === 'day') {
+          document.documentElement.dataset.colorMode = 'day';
+        }
+      } catch {}
+    </script>
+    <style>html[data-color-mode="day"] { background: #e8e3d8; }</style>
     <title>Adrien Calvayrac — Développement web & gestion de projet</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   </head>

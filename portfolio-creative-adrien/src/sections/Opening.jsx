@@ -25,7 +25,7 @@ export function Hero({ originalLayout }) {
         <div className="page-contours" aria-hidden="true">
           <div className="hero-light" />
         </div>
-        <div className="hero-visual" data-opening-image>
+        <div className="hero-visual">
           <div className="hero-camera" data-hero-camera>
             <img src="./assets/adrien-768.webp" srcSet="./assets/adrien-768.webp 768w, ./assets/adrien-1254.webp 1254w"
               sizes="(max-width: 680px) 100vw, 64vw" width="1254" height="1254" fetchPriority="high"
@@ -34,8 +34,8 @@ export function Hero({ originalLayout }) {
         </div>
         <div className="hero-content wrap">
           <h1 id="titre">
-            <span className="mask"><span data-opening-line>{profile.firstName}</span></span>{' '}
-            <span className="mask"><span data-opening-line>{profile.lastName}<span className="hero-period">.</span></span></span>
+            <span className="mask"><span>{profile.firstName}</span></span>{' '}
+            <span className="mask"><span>{profile.lastName}<span className="hero-period">.</span></span></span>
           </h1>
           <div className="hero-support">
             <p className="hero-role">Développement Web<br />&amp; Gestion de Projet Digital</p>

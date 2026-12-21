@@ -17,20 +17,52 @@ export function usePortfolioMotion(root, originalLayout) {
     }
 
     const page = root.current;
+    const portrait = page.querySelector('[data-hero-depth]');
+    let cancelled = false;
     page.classList.add('play-opening');
-    const endIntro = () => {
-      page.classList.remove('play-opening');
+
+    function cleanup() {
+      cancelled = true;
+      window.clearTimeout(fallback);
+      page.classList.remove('play-opening', 'is-ready');
+      page.removeEventListener('animationend', onEnd);
+      window.removeEventListener('keydown', finish);
+      window.removeEventListener('pointerdown', finish);
+      window.removeEventListener('scroll', finish);
+    }
+
+    function finish() {
+      cleanup();
       try {
         sessionStorage.setItem(sessionKey, 'true');
       } catch {
-        // The intro can still finish when storage is disabled.
+        // Storage is optional.
       }
+    }
+
+    function onEnd(event) {
+      if (event.animationName === 'reveal-page') finish();
+    }
+
+    // Never leave the page covered on a slow connection or a cancelled animation.
+    const fallback = window.setTimeout(finish, 1700);
+    page.addEventListener('animationend', onEnd);
+    window.addEventListener('keydown', finish);
+    window.addEventListener('pointerdown', finish);
+    window.addEventListener('scroll', finish);
+
+    const reveal = () => {
+      if (!cancelled) page.classList.add('is-ready');
     };
-    const timeout = window.setTimeout(endIntro, 550);
+    const deadline = window.setTimeout(reveal, 550);
+    Promise.allSettled([portrait.decode(), document.fonts.ready]).then(() => {
+      window.clearTimeout(deadline);
+      reveal();
+    });
 
     return () => {
-      window.clearTimeout(timeout);
-      page.classList.remove('play-opening');
+      window.clearTimeout(deadline);
+      cleanup();
     };
   }, [root]);
 
