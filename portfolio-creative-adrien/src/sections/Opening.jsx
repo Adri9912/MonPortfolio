@@ -4,6 +4,19 @@ import { ArrowDown, ArrowDownRight, ChevronDown } from 'lucide-react';
 import { ChapterControls, useArc, usePanoramaGesture, wrapCard } from '../components/Panorama';
 import { chapters, profile } from '../data/portfolio';
 
+export function ChapterHeading({ heading, highlight }) {
+  if (!highlight) return heading;
+  const index = heading.indexOf(highlight);
+  if (index === -1) return heading;
+  return (
+    <>
+      {heading.slice(0, index)}
+      <span className="chapter-highlight">{highlight}</span>
+      {heading.slice(index + highlight.length)}
+    </>
+  );
+}
+
 function closeExploreMenu(event) {
   event.currentTarget.closest('details').open = false;
 }
@@ -126,7 +139,7 @@ export function Story({ panorama, preference }) {
               <li key={chapter.title} className="chapter" id={`chapitre-${index + 1}`} data-distance={distance}>
                 <div className="chapter-panel" inert={panorama && distance !== 0}>
                   <p className="meta chapter-name">{chapter.title}</p>
-                  <h3>{chapter.heading}</h3>
+                  <h3><ChapterHeading heading={chapter.heading} highlight={chapter.highlight} /></h3>
                   <p>{chapter.text}</p>
                 </div>
                 {panorama && distance === 1 && <button type="button" className="ring-select"

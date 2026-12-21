@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { ProjectFacts, ProjectMedia, Technologies } from '../components/ProjectMedia';
 import { chapters, projects, skills } from '../data/portfolio';
+import { ChapterHeading } from './Opening';
 
 export function OriginalStory() {
   return (
@@ -23,7 +24,7 @@ export function OriginalStory() {
           {chapters.map((chapter, index) => (
             <li key={chapter.title} className="chapter" id={`chapitre-${index + 1}`} data-chapter>
               <p className="meta chapter-name">{chapter.title}</p>
-              <h3 className="mask"><span data-scroll-title>{chapter.heading}</span></h3>
+              <h3 className="mask"><span data-scroll-title><ChapterHeading heading={chapter.heading} highlight={chapter.highlight} /></span></h3>
               <p>{chapter.text}</p>
             </li>
           ))}

@@ -7,7 +7,7 @@
   .chapter { display: flex; flex-direction: column; justify-content: center; min-height: clamp(270px, 48vh, 530px); border-top: 1px solid var(--light-line); padding-block: 34px; }
   .chapter-name { margin-bottom: 24px; color: var(--orange-dark); }
   .chapter h3 { font-size: clamp(2.6rem, 6.7vw, 7rem); line-height: .82; text-wrap: wrap; }
-  .chapter:nth-child(2) h3 { color: var(--teal-text); }
+  .chapter-highlight { color: var(--orange-dark); }
 
   #projets { min-block-size: auto; }
   .work .display, .gallery .display { font-size: clamp(3.8rem, 9vw, 9rem); }
@@ -42,9 +42,6 @@
     .chapter-name { margin-bottom: 14px; }
     .chapter p:last-child { margin-top: 12px; }
     .skills .display { font-size: clamp(2.7rem, 12vw, 5rem); }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .story .page-contours::before, .feature-visual::before { animation: project-contours 8s ease-in-out infinite alternate; }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .feature-visual { transition: scale 280ms var(--out); }

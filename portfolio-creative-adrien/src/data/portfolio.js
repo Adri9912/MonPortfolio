@@ -11,10 +11,10 @@ export const profile = {
 };
 
 export const chapters = [
-  { title: 'Management', heading: 'Faire avancer une équipe.', text: 'Mon Master en Management de Projet et mon expérience en management m’ont appris à organiser le travail, à coordonner une équipe et à garder le cap sur un objectif commun.' },
-  { title: 'Reconversion', heading: 'Changer de cap.', text: 'J’ai choisi de me reconvertir dans l’informatique. J’avais envie de passer de la coordination à la construction, et de comprendre comment une idée devient une application.' },
-  { title: 'Développement', heading: 'Apprendre en construisant.', text: 'Depuis septembre 2026, je suis en Pré-MSc à Epitech Lyon. Je développe des projets web pour mettre en pratique ce que j’apprends, de l’interface au backend.' },
-  { title: 'Création', heading: 'Relier les deux métiers.', text: 'Ce que je veux développer aujourd’hui, ce sont des applications pensées pour leurs utilisateurs et des projets que l’on sait organiser, expliquer et faire avancer en équipe.' },
+  { title: 'Management', heading: 'Faire avancer une équipe.', highlight: 'équipe', text: 'Mon Master en Management de Projet et mon expérience en management m’ont appris à organiser le travail, à coordonner une équipe et à garder le cap sur un objectif commun.' },
+  { title: 'Reconversion', heading: 'Changer de cap.', highlight: 'cap', text: 'J’ai choisi de me reconvertir dans l’informatique. J’avais envie de passer de la coordination à la construction, et de comprendre comment une idée devient une application.' },
+  { title: 'Développement', heading: 'Apprendre en construisant.', highlight: 'construisant', text: 'Depuis septembre 2026, je suis en Pré-MSc à Epitech Lyon. Je développe des projets web pour mettre en pratique ce que j’apprends, de l’interface au backend.' },
+  { title: 'Création', heading: 'Relier les deux métiers.', highlight: 'deux métiers', text: 'Ce que je veux développer aujourd’hui, ce sont des applications pensées pour leurs utilisateurs et des projets que l’on sait organiser, expliquer et faire avancer en équipe.' },
 ];
 
 export const projects = [
